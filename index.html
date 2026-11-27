@@ -1520,7 +1520,7 @@ function ggClick(e){
   var b=e.target.closest('[data-a]');if(!b)return;
   var r=b.closest('.row');if(!r||r.dataset.gg===undefined)return;
   var s=GGS[+r.dataset.gg],c=s&&s.chapters[+r.dataset.gc],it=c&&c.items[+r.dataset.gi];if(!it)return;
-  if(b.dataset.a==='gvid'){var u=it.v.length?amLink(it.v[0]):null;if(u)window.open(u,'_blank','noopener');else toast('Link decode nahi hua')}
+  if(b.dataset.a==='gvid'){var u=it.v.length?amLink(it.v[0]):null;if(u)window.open(u,'_blank','noopener,noreferrer');else toast('Link decode nahi hua')}
   else if(b.dataset.a==='gpdf'){var u=it.p.length?amLink(it.p[0][1]):null;if(u)window.open(u,'_blank','noopener');else toast('Link decode nahi hua')}
 }
 
