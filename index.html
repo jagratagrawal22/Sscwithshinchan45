@@ -350,6 +350,36 @@ body.sb-collapsed .sidebar{transform:translateX(-100%)}
 .search-toggle{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+/* SSC WITH SHINCHAN — Professional player concept 4 */
+#ap{background:radial-gradient(ellipse at 50% -20%,#253044 0%,#080b12 54%,#030509 100%);padding:clamp(8px,2vw,22px);box-sizing:border-box;gap:12px;overflow:auto}
+#ap .pro-player-head{width:min(1180px,100%);margin:0 auto;display:flex;align-items:center;gap:14px;color:#fff;padding:8px 2px}
+#ap .pro-brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+#ap .pro-crown{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ef4444,#991b1b);font-size:25px;color:#fff;box-shadow:0 5px 18px #dc262655}
+#ap .pro-brand b{display:block;font:900 14px var(--font);letter-spacing:.5px}
+#ap .pro-brand small{display:block;color:#fbbf24;font:700 9px var(--font);letter-spacing:1.2px;margin-top:2px}
+#ap .pro-head-title{flex:1;text-align:center;color:#cbd5e1;font:600 13px var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ap .pro-screen{position:relative;width:min(1180px,100%);height:min(68vh,720px);min-height:220px;margin:0 auto;background:#000;border:1px solid #334155;border-radius:16px;overflow:hidden;box-shadow:0 22px 70px #0009,0 0 0 1px #ffffff08}
+#ap .pro-screen video,#ap .pro-screen iframe{display:block;width:100%;height:100%;min-height:0;object-fit:contain;background:#000}
+#ap .pro-watermark{position:absolute;right:18px;top:15px;color:#ffffff75;font:900 13px var(--font);letter-spacing:1px;pointer-events:none;text-shadow:0 2px 5px #000}
+#ap .pro-watermark em{color:#facc15;font-style:normal}
+#ap .pro-tools{width:min(1180px,100%);margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 14px;background:linear-gradient(110deg,#111827,#0b1220);border:1px solid #263449;border-radius:15px;box-shadow:0 10px 30px #0005;color:#fff}
+#ap .pro-tool-group{display:flex;align-items:center;gap:10px;min-width:0}
+#ap .pro-tool-group>label{font:800 9px var(--font);letter-spacing:1px;color:#94a3b8;white-space:nowrap}
+#ap #apQuality{background:#1e293b;color:#fff;border:1px solid #475569;border-radius:9px;padding:8px 26px 8px 10px;font:700 12px var(--font);max-width:130px}
+#ap .ap-speed{padding:0;gap:5px}
+#ap .ap-speed button{padding:7px 10px;border-radius:8px;border:1px solid #334155;background:#172033;color:#cbd5e1;font:700 11px var(--font)}
+#ap .ap-speed button.on{background:#facc15;border-color:#facc15;color:#111827}
+#ap .pro-tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+#ap .pro-tool-actions button{border:1px solid #3b475c;background:#182235;color:#e5e7eb;border-radius:9px;padding:9px 12px;font:800 11px var(--font);cursor:pointer}
+#ap .pro-tool-actions button:hover{border-color:#facc15;color:#facc15}
+#ap #apDownload{background:linear-gradient(135deg,#facc15,#f59e0b);border-color:#facc15;color:#171717}
+#ap .pro-footer{width:min(1180px,100%);margin:0 auto;display:flex;justify-content:space-between;color:#64748b;font:700 10px var(--font);letter-spacing:.7px;padding:0 3px 4px}
+#ap .pro-footer i{display:inline-block;width:7px;height:7px;background:#22c55e;border-radius:50%;margin-right:6px;box-shadow:0 0 9px #22c55e}
+#ap .ap-err{width:min(1180px,100%);box-sizing:border-box;margin:0 auto;border:1px solid #7f1d1d;background:#2a1118;border-radius:12px}
+#ap .ap-eb button{background:#1e293b}
+@media(max-width:700px){#ap{padding:7px;gap:9px}#ap .pro-player-head{gap:8px;padding:5px 2px}#ap .pro-brand b{font-size:11px}#ap .pro-brand small{font-size:7px}#ap .pro-crown{width:32px;height:32px}#ap .pro-head-title{display:none}#ap .pro-screen{height:48vh;min-height:190px;border-radius:11px}#ap .pro-tools{gap:12px;padding:11px;border-radius:12px}#ap .pro-tool-group{width:100%;justify-content:space-between}#ap .pro-tool-group>label{min-width:105px}#ap .ap-speed{flex:1;justify-content:flex-end;overflow-x:auto}#ap .ap-speed button{padding:7px 8px}#ap .pro-tool-actions{width:100%;margin:0;display:grid;grid-template-columns:repeat(3,1fr)}#ap .pro-tool-actions button{padding:10px 5px;font-size:10px}#ap .pro-footer{font-size:8px}}
+
 /* ---------- Supabase email authentication ---------- */
 .auth-modal{position:fixed;inset:0;z-index:1000;background:rgba(2,8,23,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
 .auth-modal.open{display:flex}.auth-card{width:min(100%,420px);background:var(--card,#101b30);color:var(--text,#f5f7ff);border:1px solid var(--line,rgba(255,255,255,.12));border-radius:22px;padding:23px;box-shadow:0 24px 80px #0008;position:relative}
@@ -363,8 +393,12 @@ body.sb-collapsed .sidebar{transform:translateX(-100%)}
 .lacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:min(58%,560px)}
 .row.lec .act{cursor:pointer}
 .fcard small.fd{margin-top:2px;opacity:.85}
-.vp video{flex:1;width:100%;min-height:0;background:#000}
+.vp video{flex:1;width:100%;min-height:0;background:#000;object-fit:contain}
+#apFrame{flex:1;width:100%;min-height:0;border:0;background:#000}
+#apFrame[hidden]{display:none!important}
 .ap-speed{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;scrollbar-width:none}
+.ap-actions{padding:0 14px 12px;display:flex;justify-content:center}
+.ap-actions button{border:1px solid rgba(255,255,255,.24);background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff;border-radius:999px;padding:10px 18px;font:800 13px var(--font);cursor:pointer}
 .ap-speed::-webkit-scrollbar{display:none}
 .ap-speed button{flex:none;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font:700 12.5px var(--font);cursor:pointer}
 .ap-speed button.on{background:var(--accent);border-color:var(--accent)}
@@ -437,7 +471,7 @@ body.sb-collapsed .sidebar{transform:translateX(-100%)}
 .act.quiz{background:linear-gradient(135deg,#8a5cff,#5530d8)}
 .row.lec.cf .act{justify-content:center;padding:8px 6px;min-width:0;white-space:nowrap}
 @media(max-width:760px){.row.lec.cf .lacts{flex:1 1 100%;width:auto;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}}
-#ap.cfmode #apCopy,#ap.cfmode #apOpen,#ap.cfmode #apAlt{display:none}
+#ap.cfmode #apCopy,#ap.cfmode #apBrowser,#ap.cfmode #apAlt{display:none}
 #ap.cfmode video{background:#000;object-fit:contain}
 </style>
 <style id="fatmanBookHostStyle">.fatman-book-frame{position:fixed;inset:0;z-index:350;background:#fff}.fatman-book-frame iframe{width:100%;height:100%;border:0;display:block}.fatman-back{position:fixed;z-index:351;top:9px;left:9px;background:#10549b;color:#fff;border:1px solid #fff;border-radius:9px;padding:8px 12px;font:bold 12px Arial;box-shadow:0 2px 8px #0004}</style><style id="fatmanFolderNavStyle">.folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0 34px}.folder-grid .fcard{min-height:82px}.folder-grid .fcard a.btn{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:8px;background:var(--primary,#175ca8);color:#fff;text-decoration:none;font-size:12px;font-weight:700}.crumbs{font-size:12px;opacity:.75;margin-bottom:10px}.crumbs a{color:inherit;text-decoration:none}.page-head h1{margin:0 0 8px}.page-head p{opacity:.75}</style>
@@ -559,11 +593,24 @@ body.sb-collapsed .sidebar{transform:translateX(-100%)}
   <iframe id="vpFrame" title="Video player"></iframe>
 </div>
 
-<div class="vp" id="ap" role="dialog" aria-modal="true" aria-label="Video player">
-  <div class="vp-bar"><button class="vp-x" id="apClose" aria-label="Close player"><svg class="i"><use href="#i-x"/></svg></button><b id="apTitle"></b></div>
-  <video id="apVideo" controls playsinline controlsList="nodownload"></video>
-  <div class="ap-err" id="apErr"><div id="apMsg"></div><div class="ap-eb"><button id="apCopy" type="button">Copy link</button><button id="apOpen" type="button">Open link</button><button id="apRetry" type="button">Retry</button><button id="apAlt" type="button">Alt player</button></div></div>
-  <div class="ap-speed" id="apSpeed"></div>
+<div class="vp" id="ap" role="dialog" aria-modal="true" aria-label="SSC WITH SHINCHAN video player">
+  <div class="pro-player-head">
+    <div class="pro-brand"><span class="pro-crown">♛</span><span><b>SSC WITH SHINCHAN</b><small>LEARN • PRACTICE • SUCCEED</small></span></div>
+    <div class="pro-head-title" id="apTitle"></div>
+    <button class="vp-x" id="apClose" aria-label="Close player">×</button>
+  </div>
+  <div class="pro-screen">
+    <video id="apVideo" controls playsinline preload="metadata"></video>
+    <iframe id="apFrame" title="Browser video fallback" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
+    <div class="pro-watermark">SSC <em>WITH SHINCHAN</em></div>
+  </div>
+  <div class="ap-err" id="apErr"><div id="apMsg"></div><div class="ap-eb"><button id="apCopy" type="button">Copy link</button><button id="apOpen" type="button">Open / Download</button><button id="apBrowser" type="button">Browser player</button><button id="apRetry" type="button">Retry</button><button id="apAlt" type="button">Alt player</button></div></div>
+  <div class="pro-tools">
+    <div class="pro-tool-group"><label for="apQuality">QUALITY</label><select id="apQuality" aria-label="Video quality"><option value="-1">Auto</option></select></div>
+    <div class="pro-tool-group"><label>PLAYBACK SPEED</label><div class="ap-speed" id="apSpeed"></div></div>
+    <div class="pro-tool-actions"><button id="apPip" type="button">▣ PiP</button><button id="apDownload" type="button">↓ Download</button><button id="apFullscreen" type="button">⛶ Fullscreen</button></div>
+  </div>
+  <div class="pro-footer"><span><i></i> SSC WITH SHINCHAN PLAYER</span><span>Study Smart. Score More.</span></div>
 </div>
 
 <div class="jo" id="jo" role="dialog" aria-modal="true" aria-label="Join our channels">
@@ -1533,9 +1580,14 @@ function ggClick(e){
 
 /* player (hls.js loaded only when needed) */
 var HLS_SRC='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.4.0/hls.min.js';
-var ap=$('#ap'),apv=$('#apVideo'),aHls=null,aCur={url:'',title:''},aRetry={net:0,media:0};
+var ap=$('#ap'),apv=$('#apVideo'),apFrame=$('#apFrame'),aHls=null,aCur={url:'',title:''},aRetry={net:0,media:0};
 var aSpeeds=[0.75,1,1.25,1.5,1.75,2];
 $('#apSpeed').innerHTML=aSpeeds.map(function(s){return '<button type="button" data-s="'+s+'" class="'+(s===1?'on':'')+'">'+s+'x</button>'}).join('');
+function amQualityReset(){var q=$('#apQuality');q.innerHTML='<option value="-1">Auto</option>';q.value='-1'}
+function amQualityBuild(){var q=$('#apQuality');amQualityReset();if(!aHls||!aHls.levels)return;aHls.levels.forEach(function(l,i){var h=l.height?l.height+'p':Math.round((l.bitrate||0)/1000)+' kbps';var o=document.createElement('option');o.value=String(i);o.textContent=h;q.appendChild(o)})}
+$('#apQuality').addEventListener('change',function(){if(aHls)aHls.currentLevel=+this.value});
+$('#apPip').addEventListener('click',function(){if(document.pictureInPictureElement){document.exitPictureInPicture().catch(function(){});return}if(document.pictureInPictureEnabled&&apv.requestPictureInPicture)apv.requestPictureInPicture().catch(function(){toast('PiP is video/browser dependent')});else toast('Picture-in-Picture supported nahi hai')});
+$('#apFullscreen').addEventListener('click',function(){var el=$('#ap .pro-screen');if(document.fullscreenElement)document.exitFullscreen().catch(function(){});else if(el.requestFullscreen)el.requestFullscreen().catch(function(){})});
 $('#apSpeed').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b||!b.dataset.s)return;
   apv.playbackRate=+b.dataset.s;
@@ -1548,44 +1600,47 @@ function amEnsureHls(cb){
 }
 function amStart(u){
   $('#apErr').style.display='none';
+  apFrame.hidden=true;apFrame.removeAttribute('src');apv.hidden=false;
   if(aHls){aHls.destroy();aHls=null}
-  var m3=u.indexOf('.m3u8')>-1;
-  if(!m3){apv.src=u;apv.play().catch(function(){});return}
+  apv.pause();apv.removeAttribute('src');apv.load();
+  // Detect HLS even when the URL has query parameters or no obvious file extension.
+  var m3=/\.m3u8(?:$|[?#&])/i.test(u)||/[?&](?:format|type)=hls(?:&|$)/i.test(u);
+  if(!m3){apv.src=u;var playPromise=apv.play();if(playPromise&&playPromise.catch)playPromise.catch(function(){});return}
   amEnsureHls(function(){
     if(aCur.url!==u)return;
     if(window.Hls&&Hls.isSupported()){
-      aHls=new Hls({manifestLoadingMaxRetry:3,levelLoadingMaxRetry:3,fragLoadingMaxRetry:4});
+      aHls=new Hls({enableWorker:true,manifestLoadingMaxRetry:3,levelLoadingMaxRetry:3,fragLoadingMaxRetry:4});
       aHls.loadSource(u);aHls.attachMedia(apv);
-      aHls.on(Hls.Events.MANIFEST_PARSED,function(){apv.play().catch(function(){})});
+      aHls.on(Hls.Events.MANIFEST_PARSED,function(){amQualityBuild();apv.play().catch(function(){})});
       aHls.on(Hls.Events.ERROR,function(_,d){
         if(!d.fatal)return;
         var code=d.response&&d.response.code?' (HTTP '+d.response.code+')':'';
         if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&aRetry.net<2){aRetry.net++;aHls.startLoad();return}
         if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&aRetry.media<2){aRetry.media++;aHls.recoverMediaError();return}
-        amShowErr('Video chal nahi paya: '+d.details+code+'. Server link block/expire ho sakta hai — Alt player try karo.');
+        amShowErr('HLS stream load nahi hua: '+d.details+code+'. Browser player ya Open / Download try karein.');
       });
     }else if(apv.canPlayType('application/vnd.apple.mpegurl')){
       apv.src=u;apv.play().catch(function(){});
     }else{
-      amShowErr('Player library (hls.js) load nahi hui. Internet check karo aur dobara try karo.');
+      amShowErr('HLS playback support available nahi hai. Browser player try karein.');
     }
   });
 }
-apv.addEventListener('error',function(){if(!aHls&&aCur.url&&apv.getAttribute('src'))amShowErr('Video load nahi hua (native player error). Alt player try karo.')});
+apv.addEventListener('error',function(){if(!aHls&&aCur.url&&apv.getAttribute('src'))amShowErr('Video load nahi hua. Stream server ka format/MIME ya range support issue ho sakta hai. Browser player ya Open / Download try karein.')});
 function amPlay(it,k){
   var u=amLink(it.v[k]);if(!u){toast('Link decode nahi hua');return}
   if(/youtube\.com|youtu\.be/.test(u)){window.open(u,'_blank','noopener');return}
   var title=it.t+(it.v.length>1?' — Part '+(k+1):'');
-  aCur={url:u,title:title};aRetry={net:0,media:0};
+  aCur={url:u,title:title};aRetry={net:0,media:0};amQualityReset();
   apv.playbackRate=1;$$('#apSpeed button').forEach(function(x){x.classList.toggle('on',x.dataset.s==='1')});
   $('#apTitle').textContent=title;ap.classList.add('open');document.body.style.overflow='hidden';
   amStart(u);
 }
 function amClose(){
   if(!ap.classList.contains('open'))return;
-  aCur={url:'',title:''};apv.pause();apv.removeAttribute('src');apv.load();
+  aCur={url:'',title:''};apv.pause();apv.removeAttribute('src');apv.load();apFrame.removeAttribute('src');apFrame.hidden=true;apv.hidden=false;
   if(aHls){aHls.destroy();aHls=null}
-  ap.classList.remove('open');ap.classList.remove('cfmode');document.body.style.overflow='';$('#apErr').style.display='none';
+  ap.classList.remove('open');ap.classList.remove('cfmode');document.body.style.overflow='';$('#apErr').style.display='none';amQualityReset();
 }
 $('#apClose').addEventListener('click',amClose);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')amClose()});
@@ -1593,6 +1648,8 @@ $('#apCopy').addEventListener('click',function(){
   (navigator.clipboard?navigator.clipboard.writeText(aCur.url):Promise.reject()).then(function(){toast('Link copy ho gaya')}).catch(function(){window.prompt('Link copy karo:',aCur.url)});
 });
 $('#apOpen').addEventListener('click',function(){if(aCur.url)window.open(aCur.url,'_blank','noopener')});
+$('#apDownload').addEventListener('click',function(){if(aCur.url)window.open(aCur.url,'_blank','noopener,noreferrer')});
+$('#apBrowser').addEventListener('click',function(){if(!aCur.url)return;apv.pause();apv.hidden=true;apFrame.hidden=false;apFrame.src=aCur.url;$('#apErr').style.display='none'});
 $('#apRetry').addEventListener('click',function(){if(aCur.url){aRetry={net:0,media:0};amStart(aCur.url)}});
 $('#apAlt').addEventListener('click',function(){
   var u=aCur.url,t=aCur.title;if(!u)return;amClose();
@@ -1948,7 +2005,7 @@ function cfPlay(it){
   var u=it.v;if(!u){toast('Video link nahi hai');return}
   aCur={url:u,title:it.t,cf:true,id:it.id};aRetry={net:0,media:0};
   ap.classList.add('cfmode');
-  apv.setAttribute('controlsList','nodownload noremoteplayback');apv.setAttribute('disablePictureInPicture','');apv.preload='auto';
+  apv.removeAttribute('controlsList');apv.removeAttribute('disablePictureInPicture');apv.preload='metadata';
   apv.playbackRate=1;$$('#apSpeed button').forEach(function(x){x.classList.toggle('on',x.dataset.s==='1')});
   $('#apTitle').textContent=it.t;ap.classList.add('open');document.body.style.overflow='hidden';
   var pos=+store('cfpos:'+it.id)||0;
@@ -1958,7 +2015,7 @@ function cfPlay(it){
 var cfLast=0;
 apv.addEventListener('timeupdate',function(){if(!aCur.cf||!aCur.id)return;var t=Date.now();if(t-cfLast<5000)return;cfLast=t;store('cfpos:'+aCur.id,String(Math.floor(apv.currentTime)))});
 apv.addEventListener('ended',function(){if(aCur.cf&&aCur.id)store('cfpos:'+aCur.id,'0')});
-apv.addEventListener('contextmenu',function(e){if(aCur.cf)e.preventDefault()});
+// Keep native video context menu enabled so supported browsers can expose their own actions.
 /* Quiz (HTML link) seedha khulta nahi, download hota hai (.html file) */
 async function cfQuiz(it){
   var u=it.q;if(!u){toast('Quiz link nahi hai');return}
@@ -2185,7 +2242,7 @@ route();
     '<div class="cf-sec"><label class="auth-field" for="cfSubMain">2) Sub folder banao</label><select id="cfSubMain"></select><div class="cf-inl"><input id="cfSubName" type="text" maxlength="120" placeholder="Sub folder ka naam"><button id="cfSubBtn" type="button" class="cf-go">Create</button></div></div>'+
     '<div class="cf-sec"><label class="auth-field" for="cfItemMain">3) Video add karo (kisi bhi folder me, jitne chahein)</label><select id="cfItemMain"></select><select id="cfItemSub"></select>'+
     '<input id="cfItemName" type="text" maxlength="200" placeholder="Video / class ka naam">'+
-    '<input id="cfItemVideo" type="url" inputmode="url" placeholder="Video stream link (https://…/dl/…)">'+
+    '<input id="cfItemVideo" type="url" inputmode="url" placeholder="Video stream / MP4 / M3U8 link (https://…)">'+
     '<input id="cfItemPn1" type="text" maxlength="80" autocomplete="off" placeholder="PDF 1 ka naam (optional, jaise Notes)">'+
     '<input id="cfItemP1" type="url" inputmode="url" placeholder="PDF 1 link (optional)">'+
     '<input id="cfItemPn2" type="text" maxlength="80" autocomplete="off" placeholder="PDF 2 ka naam (optional, jaise DPP)">'+
