@@ -2767,6 +2767,505 @@ html[data-theme="dark"] #lecMenu{
 }
 </style>
 
+
+<style id="va-editorial-ui">
+/* ==========================================================================
+   VIVID ACADEMY EDITORIAL DESIGN SYSTEM (Day & Night Mode)
+   Clean warm-ivory canvas · Charcoal numbered badges · Progress bars · Soft circular chevrons
+   ========================================================================== */
+:root,
+html[data-theme="light"]{
+  --bg:#f5f2eb;
+  --bg2:#efeae0;
+  --panel:#ffffff;
+  --panel2:#f6f2ea;
+  --card:#ffffff;
+  --surface:#f4f0e7;
+  --line:rgba(28,25,20,.085);
+  --txt:#1b1917;
+  --text:#1b1917;
+  --ink:#1b1917;
+  --muted:#857d73;
+  --accent:#c98834;
+  --accent2:#a86c20;
+  --acc:#c98834;
+  --acc-ink:#b87624;
+  --acc-t:#f8ecd9;
+  --acc-fill:#23211e;
+  --acc-on:#ffffff;
+  --btn:#23211e;
+  --btn-ink:#ffffff;
+  --topbar:rgba(245,242,235,.94);
+  --shadow:0 12px 32px rgba(28,24,18,.085);
+  --shadow-sm:0 4px 16px rgba(28,24,18,.048);
+  --hero1:#1e1c19;
+  --hero2:#332f29;
+  --va-badge-bg:linear-gradient(155deg,#33302c 0%,#1d1b18 100%);
+  --va-badge-ink:#f7f3eb;
+  --va-track:#e9e3d7;
+  --va-fill:linear-gradient(90deg,#c98834,#dfa04b);
+  --va-fill-done:linear-gradient(90deg,#16a34a,#22c55e);
+  --va-go-bg:#f4f0e8;
+  --va-go-ink:#7c756b;
+  --va-banner-bg:linear-gradient(135deg,#201e1b 0%,#34302b 100%);
+}
+html[data-theme="dark"]{
+  --bg:#141210;
+  --bg2:#1b1815;
+  --panel:#201d19;
+  --panel2:#2a2621;
+  --card:#201d19;
+  --surface:#2a2621;
+  --line:rgba(245,238,226,.095);
+  --txt:#f4efe6;
+  --text:#f4efe6;
+  --ink:#f4efe6;
+  --muted:#a9a094;
+  --accent:#e2a24c;
+  --accent2:#f0b96e;
+  --acc:#e2a24c;
+  --acc-ink:#e8ab58;
+  --acc-t:rgba(226,162,76,.16);
+  --acc-fill:#e2a24c;
+  --acc-on:#191612;
+  --btn:#f4efe6;
+  --btn-ink:#171512;
+  --topbar:rgba(20,18,16,.93);
+  --shadow:0 14px 36px rgba(0,0,0,.48);
+  --shadow-sm:0 5px 18px rgba(0,0,0,.32);
+  --hero1:#191714;
+  --hero2:#2d2924;
+  --va-badge-bg:linear-gradient(155deg,#38332d 0%,#26221e 100%);
+  --va-badge-ink:#f6f0e6;
+  --va-track:#332e28;
+  --va-fill:linear-gradient(90deg,#d99842,#f0b96e);
+  --va-fill-done:linear-gradient(90deg,#16a34a,#4ade80);
+  --va-go-bg:#2c2823;
+  --va-go-ink:#b9afa2;
+  --va-banner-bg:linear-gradient(135deg,#1d1b18 0%,#302c26 100%);
+}
+
+body,
+html[data-theme="light"] body,
+html[data-theme="dark"] body{
+  background:var(--bg) !important;
+  background-image:none !important;
+}
+
+/* Header & Circular Back Button */
+.topbar{
+  background:var(--topbar) !important;
+  border-bottom:1px solid var(--line) !important;
+  box-shadow:none !important;
+}
+.va-top-back{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--txt);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  cursor:pointer;
+  box-shadow:0 2px 10px rgba(28,24,18,.06);
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.va-top-back[hidden]{display:none !important}
+.va-top-back:hover{
+  border-color:var(--accent);
+  background:var(--panel2);
+  transform:translateX(-1px);
+}
+.va-top-back svg{width:18px;height:18px}
+
+.logo-text,
+html[data-theme="light"] .logo-text,
+html[data-theme="dark"] .logo-text{
+  font-family:var(--head) !important;
+  font-weight:500 !important;
+  font-style:normal !important;
+  font-size:21px !important;
+  letter-spacing:-.02em !important;
+  color:var(--txt) !important;
+}
+.logo-text b,
+html[data-theme="light"] .logo-text b,
+html[data-theme="dark"] .logo-text b{
+  font-style:italic !important;
+  font-weight:600 !important;
+  color:var(--acc-ink) !important;
+}
+.logo-face{
+  border-color:var(--accent) !important;
+}
+
+/* Dark Charcoal Progress Banner Card (Top of Batch / Folder Screens) */
+.va-banner{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px 20px;
+  margin:6px 0 16px;
+  border-radius:22px;
+  background:var(--va-banner-bg);
+  color:#ffffff;
+  box-shadow:0 10px 28px rgba(24,20,16,.14);
+}
+.va-banner::after{
+  content:'';
+  position:absolute;
+  right:-26px;
+  top:-34px;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:rgba(255,255,255,.06);
+  pointer-events:none;
+}
+.va-banner::before{
+  content:'';
+  position:absolute;
+  right:52px;
+  bottom:-46px;
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:rgba(201,136,52,.11);
+  pointer-events:none;
+}
+.va-b-ico{
+  position:relative;
+  z-index:1;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.14);
+  display:grid;
+  place-items:center;
+  color:#f7f2e8;
+  font-size:20px;
+  flex-shrink:0;
+}
+.va-b-ico svg{width:22px;height:22px}
+.va-b-body{
+  position:relative;
+  z-index:1;
+  flex:1;
+  min-width:0;
+}
+.va-b-title{
+  margin:0;
+  font-family:var(--head);
+  font-size:19px;
+  font-weight:600;
+  line-height:1.25;
+  color:#ffffff;
+  letter-spacing:-.01em;
+  word-break:break-word;
+}
+.va-b-sub{
+  margin-top:4px;
+  font:500 13px/1.35 var(--font);
+  color:rgba(247,243,235,.78);
+}
+.va-b-track{
+  margin-top:10px;
+  width:100%;
+  height:5px;
+  border-radius:999px;
+  background:rgba(255,255,255,.14);
+  overflow:hidden;
+}
+.va-b-track > span{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:var(--va-fill);
+  transition:width .35s ease;
+}
+.va-b-track > span.is-full{
+  background:var(--va-fill-done);
+}
+
+/* Folder Grid & Cards — Exact Vivid Academy Card Aesthetic */
+.folder-grid{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fill,minmax(330px,1fr)) !important;
+  gap:13px !important;
+  margin:12px 0 32px !important;
+}
+.folder-grid .fcard{
+  display:flex !important;
+  align-items:center !important;
+  gap:15px !important;
+  padding:15px 16px !important;
+  min-height:74px !important;
+  border-radius:22px !important;
+  background:var(--card) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:var(--shadow-sm) !important;
+  text-decoration:none !important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease !important;
+}
+.folder-grid .fcard:hover{
+  transform:translateY(-2px) !important;
+  border-color:rgba(201,136,52,.45) !important;
+  background:var(--card) !important;
+  box-shadow:var(--shadow) !important;
+}
+.folder-grid .fcard > div{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+}
+.folder-grid .fcard .fic.va-num{
+  width:52px !important;
+  height:52px !important;
+  border-radius:15px !important;
+  background:var(--va-badge-bg) !important;
+  color:var(--va-badge-ink) !important;
+  font-family:var(--head) !important;
+  font-style:italic !important;
+  font-weight:600 !important;
+  font-size:20px !important;
+  letter-spacing:-.02em !important;
+  display:grid !important;
+  place-items:center !important;
+  flex-shrink:0 !important;
+  box-shadow:0 4px 12px rgba(24,20,16,.16) !important;
+}
+.folder-grid .fcard .fic.va-num.is-full{
+  background:linear-gradient(155deg,#15803d 0%,#166534 100%) !important;
+  color:#ffffff !important;
+}
+.folder-grid .fcard b{
+  display:block !important;
+  font-family:var(--font) !important;
+  font-size:15.5px !important;
+  font-weight:700 !important;
+  line-height:1.3 !important;
+  color:var(--txt) !important;
+  letter-spacing:-.01em !important;
+}
+/* Clean minimal folder cards: remove cluttered metadata & description lines */
+.folder-grid .fcard:not(.practice-card) small{
+  display:none !important;
+}
+.folder-grid .fcard.practice-card small{
+  display:block !important;
+  margin-top:4px !important;
+  font-family:var(--font) !important;
+  font-size:12.8px !important;
+  font-weight:500 !important;
+  color:var(--muted) !important;
+  line-height:1.35 !important;
+}
+/* SSC Batches main folders: ALL CAPS + exact Fraunces editorial font matching "SSC Batches" */
+body.va-route-videos .folder-grid .fcard b,
+.folder-grid .fcard.va-main-batch b{
+  font-family:var(--head) !important;
+  font-weight:600 !important;
+  font-size:17px !important;
+  line-height:1.25 !important;
+  letter-spacing:-.01em !important;
+  text-transform:uppercase !important;
+}
+.folder-grid .fcard .va-prog{
+  margin-top:9px;
+  width:100%;
+  height:4px;
+  border-radius:999px;
+  background:var(--va-track);
+  overflow:hidden;
+}
+.folder-grid .fcard .va-prog > span{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:var(--va-fill);
+  transition:width .35s ease;
+}
+.folder-grid .fcard .va-prog > span.is-full{
+  background:var(--va-fill-done);
+}
+.folder-grid .fcard .go{
+  width:34px !important;
+  height:34px !important;
+  border-radius:50% !important;
+  background:var(--va-go-bg) !important;
+  color:var(--va-go-ink) !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-shrink:0 !important;
+  margin-left:4px !important;
+  transition:background .16s ease,color .16s ease,transform .16s ease !important;
+}
+.folder-grid .fcard .go svg{
+  width:16px !important;
+  height:16px !important;
+}
+.folder-grid .fcard:hover .go{
+  background:var(--acc-t) !important;
+  color:var(--acc-ink) !important;
+  transform:translateX(2px) !important;
+}
+
+/* Lecture Rows — Matching Editorial Numbered Cards */
+.row.lec,
+.row.vid-card,
+.pm .row.pmr{
+  border-radius:20px !important;
+  background:var(--card) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:var(--shadow-sm) !important;
+  padding:15px 15px 14px !important;
+  gap:11px !important;
+}
+.row.lec:hover,
+.row.vid-card:hover,
+.pm .row.pmr:hover{
+  border-color:rgba(201,136,52,.4) !important;
+  box-shadow:var(--shadow) !important;
+}
+.lec-head{
+  align-items:center !important;
+  gap:12px !important;
+}
+.lec-head .n{
+  width:42px !important;
+  min-width:42px !important;
+  height:42px !important;
+  padding:0 !important;
+  border-radius:13px !important;
+  background:var(--va-badge-bg) !important;
+  color:var(--va-badge-ink) !important;
+  font-family:var(--head) !important;
+  font-style:italic !important;
+  font-weight:600 !important;
+  font-size:16.5px !important;
+  display:grid !important;
+  place-items:center !important;
+  flex-shrink:0 !important;
+  box-shadow:0 3px 10px rgba(24,20,16,.14) !important;
+}
+.row.is-done .lec-head .n{
+  background:linear-gradient(155deg,#15803d 0%,#166534 100%) !important;
+  color:#ffffff !important;
+}
+.lec-head .tt{
+  font-family:var(--font) !important;
+  font-size:14.8px !important;
+  font-weight:700 !important;
+  color:var(--txt) !important;
+  line-height:1.35 !important;
+}
+.lec-head .tt small{
+  font-weight:600 !important;
+  color:var(--acc-ink) !important;
+  margin-bottom:2px !important;
+}
+.row.lec .lacts,
+.row.vid-card .lacts,
+.pm .row.pmr .lacts{
+  padding-left:54px !important;
+  gap:8px !important;
+}
+.act.play{
+  background:var(--btn) !important;
+  color:var(--btn-ink) !important;
+  border-radius:999px !important;
+  padding:7px 14px !important;
+  font-weight:600 !important;
+  border:1px solid transparent !important;
+}
+.act.play:hover{
+  opacity:.92;
+}
+.act.pdf{
+  background:var(--surface) !important;
+  color:var(--txt) !important;
+  border:1px solid var(--line) !important;
+  border-radius:999px !important;
+  padding:7px 13px !important;
+  font-weight:600 !important;
+}
+.act.pdf:hover{
+  border-color:var(--accent) !important;
+  background:var(--acc-t) !important;
+  color:var(--acc-ink) !important;
+}
+.act.yt{
+  border-radius:999px !important;
+  padding:7px 14px !important;
+}
+
+/* Search Box inside folders */
+.fsearch{
+  background:var(--card) !important;
+  border:1px solid var(--line) !important;
+  border-radius:16px !important;
+  box-shadow:var(--shadow-sm) !important;
+}
+
+/* Page Head harmonization (for pages where page-head stays visible like Batches/Root) */
+.page-head.va-hidden{display:none !important}
+.crumbs.va-hidden{display:none !important}
+
+/* Home Hero subtle warm-charcoal harmony */
+.hero{
+  background:linear-gradient(135deg,var(--hero1) 0%,var(--hero2) 100%) !important;
+  border-radius:24px !important;
+}
+.hero h1 .y{color:#e2a24c !important}
+
+/* Mobile Responsive Polish (exact 1000288674.png proportions) */
+@media(max-width:760px){
+  .folder-grid{
+    grid-template-columns:1fr !important;
+    gap:12px !important;
+    margin:10px 0 26px !important;
+  }
+  .folder-grid .fcard{
+    padding:14px 14px !important;
+    min-height:70px !important;
+    border-radius:20px !important;
+    gap:13px !important;
+  }
+  .folder-grid .fcard .fic.va-num{
+    width:48px !important;
+    height:48px !important;
+    border-radius:14px !important;
+    font-size:19px !important;
+  }
+  .folder-grid .fcard b{font-size:15px !important}
+  body.va-route-videos .folder-grid .fcard b,
+  .folder-grid .fcard.va-main-batch b{font-size:16px !important}
+  .va-banner{
+    padding:15px 16px;
+    border-radius:20px;
+    margin:4px 0 14px;
+  }
+  .va-b-title{font-size:17px}
+  .va-b-ico{width:42px;height:42px;border-radius:13px}
+  .row.lec .lacts,
+  .row.vid-card .lacts,
+  .pm .row.pmr .lacts{
+    padding-left:0 !important;
+  }
+  .logo-text,
+  html[data-theme="light"] .logo-text,
+  html[data-theme="dark"] .logo-text{
+    font-size:18.5px !important;
+  }
+}
+</style>
+
 </head>
 <body class="">
 <div id="appSplash" aria-label="Loading SSC WITH SHINCHAN">
@@ -2843,8 +3342,9 @@ html[data-theme="dark"] #lecMenu{
 
 <header class="topbar">
   <button class="iconbtn" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+  <button class="va-top-back" id="topBackBtn" type="button" aria-label="Go Back" hidden><svg class="i"><use href="#i-chevl"/></svg></button>
   <a class="logo" href="#/home" aria-label="SSC With Shinchan - Home">
-    <span class="logo-text">SSC WITH<b>SHINCHAN</b></span>
+    <span class="logo-text">SSC With <b>Shinchan</b></span>
     <span class="logo-face" role="img" aria-label="Shinchan"></span>
   </a>
   <label class="search" id="searchBox">
@@ -3094,6 +3594,7 @@ function syncLecDoneUI(k){
   var d=isLecDone(k);
   $$('.row[data-lkey]').forEach(function(r){if(r.dataset.lkey===k)r.classList.toggle('is-done',d)});
   syncPlayerDoneUI();
+  if(typeof vaRefreshProgress==='function')vaRefreshProgress();
 }
 function setLecDone(k,val){
   if(!k)return;
@@ -5527,6 +6028,297 @@ window.destroyBlackbookModule=function(){if(window.__bbDestroy)window.__bbDestro
 var view=$('#view');
 var gSearch=$('#gSearch'), searchBox=$('#searchBox');
 function setActive(k){$$('.nav[data-nav]').forEach(function(n){n.classList.toggle('active',n.dataset.nav===k)})}
+
+/* ---------- Vivid Academy Editorial UI Enhancer (numbered cards, live progress bars, dark banner, back button) ---------- */
+function vaPad2(n){return n<10?'0'+n:String(n)}
+function vaCountKeys(keys){
+  var d=0, tot=keys.length;
+  for(var i=0;i<tot;i++) if(isLecDone(keys[i])) d++;
+  return {done:d,total:tot};
+}
+function vaAmanKeys(fi,gi){
+  var keys=[];
+  var list=(fi===undefined||fi===null)?AF:(AF[fi]?[AF[fi]]:[]);
+  list.forEach(function(f){
+    f.items.forEach(function(it){
+      if(gi===undefined||gi===null||gi<0||it.g===gi) keys.push('am:'+f.i+':'+it.idx);
+    });
+  });
+  return keys;
+}
+function vaProgressForHref(href){
+  if(!href)return null;
+  var h=String(href).replace(/^#\/?/,'');
+  var parts=h.split('/').filter(function(x){return x!==''});
+  var p=parts[0]||'', a=parts[1], b=parts[2];
+  var keys=[];
+  if(p==='aman'){
+    keys=vaAmanKeys(a!==undefined?+a:null, b!==undefined?+b:null);
+    return vaCountKeys(keys);
+  }
+  if(p==='vod'){
+    T.forEach(function(t){t.items.forEach(function(it){keys.push('t:'+t.i+':'+it.idx)})});
+    return vaCountKeys(keys);
+  }
+  if(p==='folder'&&a!==undefined&&T[+a]){
+    var t=T[+a];t.items.forEach(function(it){keys.push('t:'+t.i+':'+it.idx)});
+    return vaCountKeys(keys);
+  }
+  if(p==='neetu'){
+    var nl=a!==undefined?(NV[+a]?[NV[+a]]:[]):NV;
+    nl.forEach(function(f){f.items.forEach(function(it){keys.push('ntv:'+f.i+':'+it.idx)})});
+    return vaCountKeys(keys);
+  }
+  if(p==='ach'){
+    var al=a!==undefined?(ACV[+a]?[ACV[+a]]:[]):ACV;
+    al.forEach(function(sec){
+      var tl=b!==undefined?(sec.topics[+b]?[sec.topics[+b]]:[]):sec.topics;
+      tl.forEach(function(tp){tp.items.forEach(function(it){keys.push('acv:'+sec.i+':'+tp.i+':'+it.idx)})});
+    });
+    return vaCountKeys(keys);
+  }
+  if(p==='spartans'){
+    var sl=a!==undefined?(SPF[+a]?[SPF[+a]]:[]):SPF;
+    sl.forEach(function(f){f.items.forEach(function(it){keys.push('sp:'+f.i+':'+it.idx)})});
+    return vaCountKeys(keys);
+  }
+  if(p==='super100'){
+    var ul=a!==undefined?(SUF[+a]?[SUF[+a]]:[]):SUF;
+    ul.forEach(function(f){f.items.forEach(function(it){keys.push('su:'+f.i+':'+it.idx)})});
+    return vaCountKeys(keys);
+  }
+  if(p==='gagan'){
+    var gl=a!==undefined?(GGS[+a]?[GGS[+a]]:[]):GGS;
+    gl.forEach(function(s){
+      var cl=b!==undefined?(s.chapters[+b]?[s.chapters[+b]]:[]):s.chapters;
+      cl.forEach(function(c){c.items.forEach(function(it){keys.push('gg:'+s.i+':'+c.i+':'+it.idx)})});
+    });
+    return vaCountKeys(keys);
+  }
+  if(p==='parmar'){
+    var pl=a!==undefined?(PMF[+a]?[PMF[+a]]:[]):PMF;
+    pl.forEach(function(f){
+      f.ch.concat(f.ts).forEach(function(it){keys.push('pm:'+f.i+':'+it.k+':'+it.idx)});
+    });
+    return vaCountKeys(keys);
+  }
+  if(p==='cf'&&a&&CF&&CF.mains){
+    var m=CF.mains.filter(function(x){return x.id===a})[0];
+    if(m){
+      var subs=b?m.subs.filter(function(x){return x.id===b}):m.subs;
+      subs.forEach(function(s){s.items.forEach(function(it){keys.push('cf:'+(it.id||(cfKey(m)+':'+it.idx)))})});
+      return vaCountKeys(keys);
+    }
+  }
+  return null;
+}
+function vaParentHash(p,parts){
+  if(p==='home'||!p)return '';
+  if(p==='videos'||p==='teachers'||p==='pdfs'||p==='tests'||p==='images'||p==='search'||p==='blackbook'||p==='gk')return '#/home';
+  if(p==='subject')return '#/home';
+  if(p==='vod')return '#/videos';
+  if(p==='folder')return '#/vod';
+  if(p==='pdffolder')return '#/pdfs';
+  if(p==='neetupdf')return parts.length>1?'#/neetupdf':'#/pdfs';
+  if(p==='achpdf')return parts.length>2?'#/achpdf/'+parts[1]:(parts.length>1?'#/achpdf':'#/pdfs');
+  if(p==='aman'){
+    if(parts.length>2)return '#/aman/'+parts[1];
+    if(parts.length>1)return '#/aman';
+    return '#/videos';
+  }
+  if(p==='neetu'||p==='spartans'||p==='super100'||p==='parmar'){
+    return parts.length>1?'#/'+p:'#/videos';
+  }
+  if(p==='ach'||p==='gagan'){
+    if(parts.length>2)return '#/'+p+'/'+parts[1];
+    if(parts.length>1)return '#/'+p;
+    return '#/videos';
+  }
+  if(p==='cf'){
+    if(parts.length>2)return '#/cf/'+parts[1];
+    return '#/videos';
+  }
+  if(p==='fatman'){
+    if(parts[1]==='chapter')return '#/fatman';
+    if(parts[1]==='subject')return '#/fatman';
+    return '#/tests';
+  }
+  if(p==='practice'){
+    if(parts.length>2)return '#/practice/'+parts[1];
+    return '#/tests';
+  }
+  return '#/home';
+}
+function vaCurrentMeta(p,parts){
+  var a=parts[1], b=parts[2];
+  var title='', prog=null, ico='book';
+  if(p==='videos'){
+    title='SSC Batches';
+    var tot=0, dn=0;
+    ['#/vod','#/gagan','#/parmar','#/super100','#/spartans','#/ach','#/neetu','#/aman'].forEach(function(hr){
+      var pr=vaProgressForHref(hr);if(pr){tot+=pr.total;dn+=pr.done}
+    });
+    if(CF&&CF.mains)CF.mains.forEach(function(m){var pr=vaProgressForHref('#/cf/'+m.id);if(pr){tot+=pr.total;dn+=pr.done}});
+    prog={done:dn,total:tot};ico='layers';
+  }else if(p==='vod'){
+    title='SSC PRATHAM VOD';prog=vaProgressForHref('#/vod');ico='folder';
+  }else if(p==='folder'&&a!==undefined&&T[+a]){
+    title=T[+a].n;prog=vaProgressForHref('#/folder/'+a);ico='play';
+  }else if(p==='aman'){
+    if(a===undefined){title=AM_NAME;prog=vaProgressForHref('#/aman')}
+    else if(AF[+a]){
+      if(b!==undefined&&AF[+a].groups[+b]){title=AF[+a].groups[+b].n;prog=vaProgressForHref('#/aman/'+a+'/'+b);ico='play'}
+      else{title=AF[+a].n;prog=vaProgressForHref('#/aman/'+a);ico='folder'}
+    }
+  }else if(p==='neetu'){
+    if(a===undefined){title=NT_NAME;prog=vaProgressForHref('#/neetu')}
+    else if(NV[+a]){title=NV[+a].n;prog=vaProgressForHref('#/neetu/'+a);ico='play'}
+  }else if(p==='ach'){
+    if(a===undefined){title=AC_NAME;prog=vaProgressForHref('#/ach')}
+    else if(ACV[+a]){
+      if(b!==undefined&&ACV[+a].topics[+b]){title=ACV[+a].topics[+b].n;prog=vaProgressForHref('#/ach/'+a+'/'+b);ico='play'}
+      else{title=ACV[+a].n;prog=vaProgressForHref('#/ach/'+a);ico='folder'}
+    }
+  }else if(p==='spartans'){
+    if(a===undefined){title=SP_NAME;prog=vaProgressForHref('#/spartans')}
+    else if(SPF[+a]){title=SPF[+a].n;prog=vaProgressForHref('#/spartans/'+a);ico='play'}
+  }else if(p==='super100'){
+    if(a===undefined){title=SU_NAME;prog=vaProgressForHref('#/super100')}
+    else if(SUF[+a]){title=SUF[+a].n;prog=vaProgressForHref('#/super100/'+a);ico='play'}
+  }else if(p==='gagan'){
+    if(a===undefined){title=GG_NAME;prog=vaProgressForHref('#/gagan')}
+    else if(GGS[+a]){
+      if(b!==undefined&&GGS[+a].chapters[+b]){title=GGS[+a].chapters[+b].n;prog=vaProgressForHref('#/gagan/'+a+'/'+b);ico='play'}
+      else{title=GGS[+a].n;prog=vaProgressForHref('#/gagan/'+a);ico='folder'}
+    }
+  }else if(p==='parmar'){
+    if(a===undefined){title=PM_NAME;prog=vaProgressForHref('#/parmar')}
+    else if(PMF[+a]){title=PMF[+a].n;prog=vaProgressForHref('#/parmar/'+a);ico='play'}
+  }else if(p==='cf'&&a&&CF&&CF.mains){
+    var m=CF.mains.filter(function(x){return x.id===a})[0];
+    if(m){
+      if(b){var s=m.subs.filter(function(x){return x.id===b})[0];if(s){title=s.n;prog=vaProgressForHref('#/cf/'+a+'/'+b);ico='play'}}
+      else{title=m.n;prog=vaProgressForHref('#/cf/'+a);ico='folder'}
+    }
+  }else if(p==='pdfs'&&!a){
+    title='Study Material & PDFs';ico='notes';
+  }
+  return title?{title:title,prog:prog,ico:ico}:null;
+}
+function vaFormatLecNumbers(){
+  $$('#view .row .lec-head .n').forEach(function(el){
+    var raw=String(el.textContent||'').replace(/[^0-9]/g,'');
+    if(raw){var num=+raw;if(num>0)el.textContent=vaPad2(num);}
+  });
+}
+function vaRefreshProgress(){
+  var bn=$('#vaBanner');
+  if(bn){
+    var h=location.hash.replace(/^#\/?/,'');
+    var parts=h.split('/').filter(function(x){return x!==''});
+    var p=parts[0]||'home';
+    var meta=vaCurrentMeta(p,parts);
+    if(meta&&meta.prog&&meta.prog.total>0){
+      var pct=Math.round((meta.prog.done/meta.prog.total)*100);
+      var sub=$('.va-b-sub',bn), bar=$('.va-b-track > span',bn);
+      if(sub)sub.textContent=fmt(meta.prog.done)+' of '+fmt(meta.prog.total)+' classes done · '+pct+'%';
+      if(bar){bar.style.width=pct+'%';bar.classList.toggle('is-full',pct>=100)}
+    }
+  }
+  $$('#view .folder-grid .fcard').forEach(function(card){
+    var hr=card.getAttribute('href');
+    if(!hr)return;
+    var pr=vaProgressForHref(hr);
+    var fill=$('.va-prog > span',card);
+    var num=$('.fic.va-num',card);
+    if(pr&&pr.total>0&&fill){
+      var pct=Math.round((pr.done/pr.total)*100);
+      fill.style.width=pct+'%';
+      fill.classList.toggle('is-full',pct>=100);
+      if(num)num.classList.toggle('is-full',pct>=100);
+    }
+  });
+}
+function vaCleanFolderTitle(s){
+  return String(s||'').replace(/\s*\((?:Class|Classes|Lec|Lectures?|Part|Set)?\s*\d+\s*[–\-]\s*\d+\)\s*$/i,'').trim();
+}
+function vaIsMainBatchHref(hr){
+  if(!hr)return false;
+  return /^#\/(?:vod|gagan|parmar|super100|spartans|ach|neetu|aman|cf\/[^\/]+)\/?$/.test(String(hr));
+}
+function vaEnhanceView(p,parts){
+  document.body.classList.toggle('va-route-videos',p==='videos');
+  var backBtn=$('#topBackBtn');
+  var parent=vaParentHash(p,parts);
+  if(backBtn){
+    backBtn.hidden=!parent;
+    backBtn.dataset.back=parent||'';
+  }
+  /* Number, clean title & progress-bar every folder card inside .folder-grid */
+  $$('#view .folder-grid').forEach(function(grid){
+    var cards=$$('.fcard',grid);
+    cards.forEach(function(card,idx){
+      var fic=$('.fic',card);
+      if(fic){
+        fic.className='fic va-num';
+        fic.textContent=vaPad2(idx+1);
+      }
+      var hr=card.getAttribute('href');
+      var isMain=p==='videos'||vaIsMainBatchHref(hr);
+      if(isMain)card.classList.add('va-main-batch');
+      var ttl=$('b',card);
+      if(ttl){
+        var cleaned=vaCleanFolderTitle(ttl.textContent);
+        ttl.textContent=isMain?cleaned.toUpperCase():cleaned;
+      }
+      var body=card.querySelector('div');
+      var pr=vaProgressForHref(hr);
+      if(body&&!$('.va-prog',body)&&!card.classList.contains('practice-card')){
+        var pct=(pr&&pr.total>0)?Math.round((pr.done/pr.total)*100):0;
+        var pg=document.createElement('div');
+        pg.className='va-prog';
+        pg.innerHTML='<span class="'+(pct>=100?'is-full':'')+'" style="width:'+pct+'%"></span>';
+        body.appendChild(pg);
+        if(fic&&pct>=100)fic.classList.add('is-full');
+      }
+    });
+  });
+  /* Inject clean dark charcoal summary progress banner at top of batch/folder views */
+  var oldBn=$('#vaBanner');if(oldBn)oldBn.remove();
+  var meta=vaCurrentMeta(p,parts);
+  if(meta){
+    $$('#view > .crumbs, #view > .page-head').forEach(function(el){el.classList.add('va-hidden')});
+    var subTxt='';
+    var pct=0;
+    if(meta.prog&&meta.prog.total>0){
+      pct=Math.round((meta.prog.done/meta.prog.total)*100);
+      subTxt=fmt(meta.prog.done)+' of '+fmt(meta.prog.total)+' classes done · '+pct+'%';
+    }else{
+      var fc=$$('#view .folder-grid .fcard').length;
+      if(fc>0)subTxt=fc+' folders available';
+    }
+    var bn=document.createElement('div');
+    bn.id='vaBanner';
+    bn.className='va-banner';
+    var bnTitle=vaCleanFolderTitle(meta.title);if((p==='vod'||p==='gagan'||p==='parmar'||p==='super100'||p==='spartans'||p==='ach'||p==='neetu'||p==='aman'||(p==='cf'&&parts.length===2))&&parts.length<=(p==='cf'?2:1))bnTitle=bnTitle.toUpperCase();bn.innerHTML='<span class="va-b-ico">'+ic(meta.ico||'book')+'</span><div class="va-b-body"><h2 class="va-b-title">'+esc(bnTitle)+'</h2>'+(subTxt?'<div class="va-b-sub">'+esc(subTxt)+'</div>':'')+(meta.prog&&meta.prog.total>0?'<div class="va-b-track"><span class="'+(pct>=100?'is-full':'')+'" style="width:'+pct+'%"></span></div>':'')+'</div>';
+    view.insertBefore(bn,view.firstChild);
+  }
+  /* Pad lecture row numbers 01, 02, 03... & keep padded on filter/search */
+  vaFormatLecNumbers();
+  var lh=$('#listHost');
+  if(lh&&!lh._vaObs){
+    lh._vaObs=new MutationObserver(function(){vaFormatLecNumbers()});
+    lh._vaObs.observe(lh,{childList:true,subtree:true});
+  }
+}
+if($('#topBackBtn')){
+  $('#topBackBtn').addEventListener('click',function(){
+    var target=this.dataset.back;
+    if(target)location.hash=target;
+    else history.back();
+  });
+}
+
 function route(){
   closeSide();closeDD();
   var h=location.hash.replace(/^#\/?/,'');var parts=h.split('/');var p=parts[0]||'home';var arg=decodeURIComponent(parts.slice(1).join('/')||'');
@@ -5582,6 +6374,7 @@ function route(){
     view.querySelectorAll('.crumbs,.page-head,.folder-hero,.folder-breadcrumb').forEach(function(el){el.remove();});
     view.style.paddingTop='0';
   }else{view.style.paddingTop='';}
+  vaEnhanceView(p,parts.filter(function(x){return x!==''}));
   view.style.animation='none';void view.offsetWidth;view.style.animation='';
   if(p==='home'){
     var sc=$('#tScroll'),nx=$('#tNext');
