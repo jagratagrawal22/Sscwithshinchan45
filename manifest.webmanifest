@@ -1,14 +1,13 @@
 {
-  "id": "/",
-  "name": "SSC WITH SHINCHAN - SSC Pratham 2026",
-  "short_name": "SSC Shinchan",
-  "description": "SSC Pratham 2026 video lectures and study notes",
+  "name": "SSC WITH SHINCHAN",
+  "short_name": "SSC WITH SHINCHAN",
+  "description": "SSC WITH SHINCHAN \u2014 SSC Pratham 2026 video lectures, PDFs and mock tests.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#050d1c",
-  "theme_color": "#050d1c",
-  "orientation": "portrait-primary",
+  "orientation": "portrait",
+  "background_color": "#f5f1ea",
+  "theme_color": "#f5f1ea",
   "icons": [
     {
       "src": "/icon-192.png",
