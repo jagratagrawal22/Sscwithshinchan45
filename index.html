@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SSC WITH SHINCHAN | SSC Pratham 2026 VOD Batch</title>
+<title>SSC WITH SHINCHAN</title>
 <meta name="theme-color" content="#f5f1ea">
 <meta name="color-scheme" content="light">
-<meta name="description" content="SSC WITH SHINCHAN — SSC Pratham 2026 video lectures and study notes.">
+<meta name="description" content="SSC WITH SHINCHAN — SSC video lectures, mock tests and study notes.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2971,10 +2971,32 @@ html[data-theme="dark"] .sn-box-sub{color:var(--muted)}
 }
 html[data-theme="dark"] .sn-read-pill{background:var(--panel2);color:var(--muted)}
 
-/* Reel Reader Shell */
+/* Reel Reader Shell — Fixed Viewport Reels Mode (No Page Scroll/Shift) */
+html.snr-reel-lock,
+body.snr-reel-lock{
+  overflow:hidden !important;
+  height:100vh !important;
+  height:100dvh !important;
+  overscroll-behavior:none !important;
+}
+body.snr-reel-lock .footer{display:none !important}
+body.snr-reel-lock .main{
+  height:100vh !important;
+  height:100dvh !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  padding:calc(var(--tbh) + 6px) 12px calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+}
+body.snr-reel-lock .view{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden !important;
+}
 .snr-shell{
-  max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:10px;
-  padding-bottom:14px;user-select:none;
+  width:100%;max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:7px;
+  height:100%;min-height:0;padding-bottom:0;user-select:none;
+  overflow:hidden;touch-action:none;
 }
 .snr-topbar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0;
@@ -2990,10 +3012,14 @@ html[data-theme="dark"] .sn-read-pill{background:var(--panel2);color:var(--muted
 .snr-prog > span{display:block;height:100%;border-radius:999px;background:var(--va-fill);transition:width .3s ease}
 
 /* Authentic Topper's Handwritten Dot-Grid Notebook Page */
-.snr-stage{position:relative;display:flex;align-items:stretch}
+.snr-stage{
+  position:relative;display:flex;align-items:stretch;flex:1 1 auto;min-height:0;
+  touch-action:none;
+}
 .snr-card{
-  position:relative;flex:1;min-width:0;border-radius:20px;
-  padding:16px 52px 16px 26px;
+  position:relative;flex:1;min-width:0;height:100%;max-height:100%;border-radius:20px;
+  display:flex;flex-direction:column;
+  padding:14px 50px 12px 24px;
   background-color:#fffdf4;
   background-image:
     linear-gradient(90deg, transparent 17px, rgba(220,76,76,.22) 17px, rgba(220,76,76,.22) 18.5px, transparent 18.5px),
@@ -3001,11 +3027,19 @@ html[data-theme="dark"] .sn-read-pill{background:var(--panel2);color:var(--muted
   background-size:100% 100%, 16px 16px;
   border:1.5px solid rgba(150,128,96,.34);
   box-shadow:0 16px 38px rgba(32,24,14,.11), inset 4px 0 10px rgba(130,108,78,.06);
-  transition:transform .24s ease,opacity .22s ease;
-  overflow:visible;
+  transition:transform .24s cubic-bezier(.22,.61,.36,1),opacity .22s ease;
+  overflow:hidden;
+  touch-action:none;
+  will-change:transform,opacity;
   font-family:var(--hw);
   color:#1c1917;
 }
+.snr-card.dragging{transition:none !important}
+.snr-card-body{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;
+  overflow-y:auto;scrollbar-width:none;
+}
+.snr-card-body::-webkit-scrollbar{display:none}
 html[data-theme="dark"] .snr-card{
   background-color:#1c1a17;
   background-image:
@@ -3015,10 +3049,10 @@ html[data-theme="dark"] .snr-card{
   box-shadow:0 18px 42px rgba(0,0,0,.5);
   color:#f5efe4;
 }
-.snr-card.anim-up{animation:snrSlideUp .26s ease}
-.snr-card.anim-down{animation:snrSlideDown .26s ease}
-@keyframes snrSlideUp{from{opacity:.35;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes snrSlideDown{from{opacity:.35;transform:translateY(-22px)}to{opacity:1;transform:none}}
+.snr-card.anim-up{animation:snrSlideUp .28s cubic-bezier(.22,.61,.36,1)}
+.snr-card.anim-down{animation:snrSlideDown .28s cubic-bezier(.22,.61,.36,1)}
+@keyframes snrSlideUp{from{opacity:.25;transform:translateY(44px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes snrSlideDown{from{opacity:.25;transform:translateY(-44px) scale(.985)}to{opacity:1;transform:none}}
 
 .snr-card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .snr-badge{
@@ -3314,6 +3348,21 @@ html[data-theme="dark"] .snr-map-node{background:#26221d;color:#f5efe4;border-co
   .snr-notes-row{grid-template-columns:1fr}
   .snr-pyq-opts{grid-template-columns:1fr}
   .snr-map-nodes{grid-template-columns:1fr}
+}
+@media(max-height:780px){
+  .snr-shell{gap:5px}
+  .snr-titles h2{font-size:18px}
+  .snr-titles p{font-size:11px}
+  .snr-card{padding:11px 42px 10px 21px}
+  .snr-card-head{margin-bottom:4px;gap:6px}
+  .snr-mm-canvas{margin:2px 0 6px;padding:2px 0}
+  .snr-mm-top-wrap{margin-bottom:14px}
+  .snr-notes-row{gap:7px;margin-bottom:6px}
+  .snr-sticky{padding:11px 10px 8px}
+  .snr-trap{padding:7px 10px}
+  .snr-tab{padding:7px 5px;font-size:12px}
+  .snr-nav-btn{padding:5px 11px;font-size:11.5px}
+  .snr-swipe-cue{padding:4px 2px;font-size:11px}
 }
 
 /* Saved Empty State */
@@ -4018,7 +4067,7 @@ body.va-route-videos .folder-grid .fcard b,
 <div class="main">
   <main class="view" id="view"></main>
   <footer class="footer">
-    <div><b>SSC WITH SHINCHAN</b><span class="sep"></span>SSC Pratham 2026 VOD Batch</div>
+    <div><b>SSC WITH SHINCHAN</b></div>
     <div>Built with <span class="heart"><svg class="i f"><use href="#i-heart"/></svg></span> for SSC Aspirants</div>
   </footer>
 </div>
@@ -7333,7 +7382,7 @@ function notesChapterPage(sid,cid){
       }
 
       cardEl.innerHTML='<div class="snr-card-head"><span class="snr-badge">'+esc(L(cd,'badge'))+'</span><span class="snr-tag-hint">★ '+esc(L(cd,'title'))+'</span></div>'+
-        bodyHtml+
+        '<div class="snr-card-body">'+bodyHtml+'</div>'+
         '<div class="snr-tabs" id="snrTabs">'+
           '<button type="button" class="snr-tab'+(curTab==='concept'?' on':'')+'" data-tab="concept">Concept</button>'+
           '<button type="button" class="snr-tab'+(curTab==='trick'?' on':'')+'" data-tab="trick">5-Sec Trick</button>'+
@@ -7411,15 +7460,86 @@ function notesChapterPage(sid,cid){
     $('#snrNextBtn').addEventListener('click',function(){step(1)});
     $('#snrNextCue').addEventListener('click',function(){if(curIdx<c.cards.length-1)step(1);else openMap();});
 
-    /* Vertical Swipe support for Reels feel on mobile */
-    var touchY=0;
-    cardEl.addEventListener('touchstart',function(e){if(e.touches.length===1)touchY=e.touches[0].clientY},{passive:true});
-    cardEl.addEventListener('touchend',function(e){
-      if(!touchY)return;
-      var dy=touchY-e.changedTouches[0].clientY;
-      touchY=0;
-      if(Math.abs(dy)>52){step(dy>0?1:-1);}
-    },{passive:true});
+    /* Fixed-Page Reels Swipe & Scroll Handler (page stays locked, swipe/scroll switches notes) */
+    var rootEl=$('#snrRoot');
+    var touchStartY=0, touchStartX=0, touchLastY=0, isDragging=false, wheelLock=0;
+
+    function onTouchStart(e){
+      if(mapOv.classList.contains('open'))return;
+      if(e.touches.length!==1)return;
+      touchStartY=e.touches[0].clientY;
+      touchStartX=e.touches[0].clientX;
+      touchLastY=touchStartY;
+      isDragging=false;
+    }
+    function onTouchMove(e){
+      if(mapOv.classList.contains('open'))return;
+      if(!touchStartY||e.touches.length!==1)return;
+      var curY=e.touches[0].clientY, curX=e.touches[0].clientX;
+      var dy=curY-touchStartY, dx=curX-touchStartX;
+      touchLastY=curY;
+      if(Math.abs(dy)>6 && Math.abs(dy)>=Math.abs(dx)){
+        e.preventDefault();
+        isDragging=true;
+        cardEl.classList.add('dragging');
+        var atEdge=(dy>0&&curIdx===0)||(dy<0&&curIdx===c.cards.length-1);
+        var damp=atEdge?0.18:0.42;
+        var offset=Math.max(-96,Math.min(96,dy*damp));
+        cardEl.style.transform='translateY('+offset+'px)';
+      }
+    }
+    function onTouchEnd(){
+      if(!touchStartY)return;
+      var dy=touchLastY-touchStartY;
+      touchStartY=0;touchStartX=0;touchLastY=0;
+      if(isDragging){
+        isDragging=false;
+        cardEl.classList.remove('dragging');
+        cardEl.style.transform='';
+        if(dy<=-42){
+          if(curIdx<c.cards.length-1)step(1);
+          else toast('Yeh chapter ka aakhiri note hai · Map View kholein');
+        }else if(dy>=42){
+          if(curIdx>0)step(-1);
+        }
+      }
+    }
+
+    rootEl.addEventListener('touchstart',onTouchStart,{passive:true});
+    rootEl.addEventListener('touchmove',onTouchMove,{passive:false});
+    rootEl.addEventListener('touchend',onTouchEnd,{passive:true});
+    rootEl.addEventListener('touchcancel',onTouchEnd,{passive:true});
+
+    function onWheel(e){
+      if(!document.body.classList.contains('snr-reel-lock'))return;
+      if(mapOv.classList.contains('open'))return;
+      e.preventDefault();
+      var now=Date.now();
+      if(now-wheelLock<380)return;
+      if(e.deltaY>18){
+        wheelLock=now;
+        if(curIdx<c.cards.length-1)step(1);
+        else toast('Yeh chapter ka aakhiri note hai · Map View kholein');
+      }else if(e.deltaY<-18){
+        wheelLock=now;
+        if(curIdx>0)step(-1);
+      }
+    }
+    function onKeyDown(e){
+      if(!document.body.classList.contains('snr-reel-lock'))return;
+      if(mapOv.classList.contains('open'))return;
+      if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();step(1);}
+      else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();step(-1);}
+    }
+
+    window.addEventListener('wheel',onWheel,{passive:false});
+    window.addEventListener('keydown',onKeyDown);
+    window._snrCleanup=function(){
+      window.removeEventListener('wheel',onWheel,{passive:false});
+      window.removeEventListener('keydown',onKeyDown);
+      document.documentElement.classList.remove('snr-reel-lock');
+      document.body.classList.remove('snr-reel-lock');
+    };
 
     renderCard(0);
   }};
@@ -7537,7 +7657,7 @@ function route(){
     (p==='tests' && !!arg) || (p==='fatman' && parts.length>1) ||
     (p==='practice' && parts.length>1);
   document.body.classList.toggle('folder-content-route',folderContentRoute);
-  document.body.classList.toggle('in-test-play',p==='test');if(p!=='test')closeTestFrame();
+  if(window._snrCleanup){try{window._snrCleanup()}catch(e){}window._snrCleanup=null;}var isSnReel=(p==='notes'||p==='pdfs')&&String(arg||'').split('/').filter(function(x){return x!==''}).length>=2;document.documentElement.classList.toggle('snr-reel-lock',isSnReel);document.body.classList.toggle('snr-reel-lock',isSnReel);if(isSnReel)window.scrollTo(0,0);document.body.classList.toggle('in-test-play',p==='test');if(p!=='test')closeTestFrame();
   if(p!=='blackbook'&&window.destroyBlackbookModule)window.destroyBlackbookModule();
   if(p==='gk'){var g=T.filter(function(t){return /Shivant/i.test(t.n)})[0];location.replace('#/folder/'+(g?g.i:0));return}
   if(p!=='search'){gSearch.value='';searchBox.classList.remove('has')}
