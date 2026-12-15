@@ -8594,25 +8594,47 @@ route();
    var list=$('auList'), cnt=$('auCountBadge'), q=($('auSearch')?$('auSearch').value:'').trim().toLowerCase();
    if(!list)return;
    var users=auBuildUsers(auRows);
-   if(cnt)cnt.textContent=users.length+' user'+(users.length===1?'':'s');
+   if(cnt)cnt.textContent=users.length+' User'+(users.length===1?'':'s');
    var filtered=q?users.filter(function(u){return u.email.indexOf(q)>=0||u.items.some(function(it){return it.name.toLowerCase().indexOf(q)>=0})}):users;
    if(!auLoaded){list.innerHTML='<p class="au-empty">List open karte hi users load honge…</p>';return}
-   if(!filtered.length){list.innerHTML='<p class="au-empty">'+(q?'Is email se koi active user nahi mila.':'Abhi kisi bhi user ke paas active access nahi hai.')+'</p>';return}
-   list.innerHTML=filtered.map(function(u){
+   if(!filtered.length){list.innerHTML='<p class="au-empty">'+(q?'Is email ya batch se koi active user nahi mila.':'Abhi kisi bhi user ke paas active access nahi hai.')+'</p>';return}
+   list.innerHTML=filtered.map(function(u,idx){
     var isOpen=!!auOpenEmails[u.email];
     var rowsHtml=u.items.map(function(it){
      var ico=it.key==='m-test-series'?'📝':(it.key==='m-short-notes'?'📒':'📁');
-     return '<div class="au-item"><div class="au-item-info"><span>'+ico+' '+esc(it.name)+'</span><small>'+esc(it.tag)+(it.exp?' · till '+fmtDate(it.exp):'')+'</small></div>'+
-      '<button type="button" class="au-x" data-au-rem="1" data-email="'+esc(u.email)+'" data-key="'+esc(it.key)+'" data-name="'+esc(it.name)+'" data-mod="'+(it.isMod?'1':'0')+'" data-hasbatch="'+(u.hasBatch?'1':'0')+'" title="Access hatayein">✕</button></div>';
+     var badgeCls=it.isMod?'au-tag mod':'au-tag';
+     return '<div class="au-item">'+
+      '<div class="au-item-info">'+
+       '<div class="au-item-title">'+ico+' '+esc(it.name)+'</div>'+
+       '<div class="au-item-meta"><span class="'+badgeCls+'">'+esc(it.tag)+'</span>'+(it.exp?'<span>Valid till '+fmtDate(it.exp)+'</span>':'')+'</div>'+
+      '</div>'+
+      '<button type="button" class="au-x" data-au-rem="1" data-email="'+esc(u.email)+'" data-key="'+esc(it.key)+'" data-name="'+esc(it.name)+'" data-mod="'+(it.isMod?'1':'0')+'" data-hasbatch="'+(u.hasBatch?'1':'0')+'" title="Is access ko hatayein">✕</button>'+
+     '</div>';
     }).join('');
     var blkHtml=u.removedMods.map(function(rm){
-     return '<div class="au-item au-blk"><div class="au-item-info"><span>🚫 '+esc(rm.name)+'</span><small>Hataya gaya (Locked)</small></div>'+
-      '<button type="button" class="au-rst" data-au-rst="1" data-email="'+esc(u.email)+'" data-key="'+esc(rm.key)+'" data-name="'+esc(rm.name)+'">+ Restore</button></div>';
+     return '<div class="au-item au-blk">'+
+      '<div class="au-item-info">'+
+       '<div class="au-item-title">🚫 '+esc(rm.name)+'</div>'+
+       '<div class="au-item-meta"><span class="au-tag blk">Hataya gaya (Locked)</span></div>'+
+      '</div>'+
+      '<button type="button" class="au-rst" data-au-rst="1" data-email="'+esc(u.email)+'" data-key="'+esc(rm.key)+'" data-name="'+esc(rm.name)+'">+ Restore</button>'+
+     '</div>';
     }).join('');
     return '<details class="au-user" data-au-email="'+esc(u.email)+'"'+(isOpen?' open':'')+'>'+
-     '<summary><span class="au-em">📧 '+esc(u.email)+'</span><span class="au-pill">'+u.items.length+' active</span>'+
-     '<button type="button" class="au-allx" data-au-all="1" data-email="'+esc(u.email)+'" title="Sabhi access hatayein">Remove All</button></summary>'+
-     '<div class="au-body">'+rowsHtml+blkHtml+'</div></details>';
+     '<summary>'+
+      '<div class="au-top-row">'+
+       '<span class="au-num">'+(idx+1)+'</span>'+
+       '<span class="au-em">'+esc(u.email)+'</span>'+
+       '<span class="au-chev">▸</span>'+
+      '</div>'+
+      '<div class="au-sub-row">'+
+       '<span class="au-pill">'+u.items.length+' Active</span>'+
+       '<span class="au-tap">Tap to view / remove</span>'+
+       '<button type="button" class="au-allx" data-au-all="1" data-email="'+esc(u.email)+'" title="Sabhi access hatayein">Remove All</button>'+
+      '</div>'+
+     '</summary>'+
+     '<div class="au-body">'+rowsHtml+blkHtml+'</div>'+
+    '</details>';
    }).join('');
   }
   async function auLoadUsers(silent){
@@ -8627,7 +8649,7 @@ route();
     auRender();
     if(!silent)auMsg('');
    }catch(e){
-    auMsg((e&&e.message?e.message:'Users list load nahi ho saki.')+' — Supabase SQL Editor me admin_manage_access.sql run karein.',false);
+    auMsg((e&&e.message?e.message:'Users list load nahi ho saki.')+' — Supabase SQL Editor me admin_manage_access_v2.sql run karein.',false);
    }finally{
     if(btn){btn.disabled=false;btn.textContent='🔄 Refresh'}
    }
@@ -8635,39 +8657,50 @@ route();
   function installUsersAdmin(){
    var card=document.querySelector('#authModal .auth-card');if(!card||$('accessUsersBox'))return;
    var st=document.createElement('style');
-   st.textContent='#accessUsersBox{border-top:1px solid var(--line,rgba(255,255,255,.12));margin-top:14px;padding-top:14px}'+
-    '#auDetails{border:1px solid var(--line,rgba(255,255,255,.15));border-radius:12px;overflow:hidden;background:var(--surface,rgba(255,255,255,.03))}'+
-    '#auDetails>summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 13px;font-weight:800;font-size:14px;list-style:none;user-select:none}'+
+   st.textContent='#accessUsersBox{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}'+
+    '#auDetails{border:1.5px solid var(--line);border-radius:14px;background:var(--panel2,var(--surface));overflow:hidden}'+
+    '#auDetails>summary{display:flex;align-items:center;gap:9px;cursor:pointer;padding:13px 14px;font-weight:800;font-size:15px;color:var(--txt);list-style:none;user-select:none}'+
     '#auDetails>summary::-webkit-details-marker{display:none}'+
-    '#auDetails>summary::after{content:"▸";margin-left:auto;font-size:14px;opacity:.7;transition:transform .18s}'+
+    '#auDetails>summary::after{content:"▸";margin-left:auto;font-size:15px;color:var(--muted);transition:transform .18s}'+
     '#auDetails[open]>summary::after{transform:rotate(90deg)}'+
-    '#auDetails[open]>summary{border-bottom:1px solid var(--line,rgba(255,255,255,.12))}'+
-    '#auCountBadge{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(34,197,94,.16);color:#22c55e}'+
-    '.au-inner{padding:11px}'+
-    '.au-bar{display:flex;gap:8px;align-items:center;margin-bottom:9px}'+
-    '.au-bar input{flex:1;min-width:0;box-sizing:border-box;padding:10px 11px;border:1px solid var(--line,rgba(255,255,255,.15));border-radius:10px;background:var(--surface,rgba(255,255,255,.06));color:inherit;font-size:14px}'+
-    '#auRefreshBtn{flex:none;width:auto;padding:10px 12px;border:1px solid var(--line,rgba(255,255,255,.15));border-radius:10px;background:var(--surface,rgba(255,255,255,.08));color:inherit;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}'+
-    '#auList{max-height:360px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px}'+
-    '.au-empty{font-size:12.5px;color:var(--muted,#a8b3c9);margin:6px 2px;text-align:center}'+
-    '.au-user{border:1px solid var(--line,rgba(255,255,255,.13));border-radius:11px;overflow:hidden;background:var(--card,rgba(255,255,255,.02))}'+
-    '.au-user>summary{display:flex;align-items:center;gap:7px;padding:10px 11px;cursor:pointer;font-size:13px;list-style:none}'+
+    '#auDetails[open]>summary{border-bottom:1px solid var(--line);background:var(--card,var(--panel))}'+
+    '#auCountBadge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--ok-t,rgba(34,197,94,.16));color:var(--ok-ink,#22c55e);border:1px solid var(--ok-line,rgba(34,197,94,.35))}'+
+    '.au-inner{padding:12px}'+
+    '.au-desc{font-size:12.5px;line-height:1.45;color:var(--muted);margin:0 0 10px}'+
+    '.au-bar{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}'+
+    '.au-bar input{flex:1;min-width:0;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--card,var(--input));color:var(--txt);font-size:14px}'+
+    '#auRefreshBtn{flex:none;width:auto;padding:10px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--card,var(--panel));color:var(--txt);font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}'+
+    '#auList{display:block;max-height:460px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}'+
+    '.au-empty{font-size:13px;color:var(--muted);margin:10px 4px;text-align:center}'+
+    '.au-user{display:block;margin-bottom:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card,var(--panel));box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden}'+
+    '.au-user:last-child{margin-bottom:0}'+
+    '.au-user>summary{display:block;padding:11px 12px;cursor:pointer;list-style:none;user-select:none}'+
     '.au-user>summary::-webkit-details-marker{display:none}'+
-    '.au-em{flex:1;min-width:0;font-weight:700;word-break:break-all}'+
-    '.au-pill{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(28,109,255,.16);color:#60a5fa;white-space:nowrap}'+
-    '.au-allx{flex:none;width:auto;padding:4px 8px;border:0;border-radius:8px;background:rgba(239,68,68,.18);color:#ef4444;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}'+
-    '.au-body{border-top:1px solid var(--line,rgba(255,255,255,.09));padding:4px 10px 8px}'+
-    '.au-item{display:flex;align-items:center;gap:8px;padding:7px 2px;border-top:1px solid var(--line,rgba(255,255,255,.07))}'+
+    '.au-top-row{display:flex;align-items:center;gap:8px}'+
+    '.au-num{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:7px;background:var(--chip,rgba(125,125,125,.14));color:var(--muted);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}'+
+    '.au-em{flex:1;min-width:0;font-size:13.5px;font-weight:800;color:var(--txt);word-break:break-all;line-height:1.35}'+
+    '.au-chev{flex:none;font-size:14px;color:var(--muted);transition:transform .18s}'+
+    '.au-user[open] .au-chev{transform:rotate(90deg)}'+
+    '.au-sub-row{display:flex;align-items:center;gap:8px;margin-top:8px;padding-left:30px;flex-wrap:wrap}'+
+    '.au-pill{flex:none;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--ok-t,rgba(34,197,94,.16));color:var(--ok-ink,#22c55e);border:1px solid var(--ok-line,rgba(34,197,94,.3))}'+
+    '.au-tap{flex:1;min-width:90px;font-size:11.5px;font-weight:600;color:var(--muted)}'+
+    '.au-allx{flex:none;width:auto;padding:4px 10px;border:1px solid var(--bad-line,rgba(239,68,68,.35));border-radius:8px;background:var(--bad-t,rgba(239,68,68,.15));color:var(--bad-ink,#ef4444);font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}'+
+    '.au-body{border-top:1px solid var(--line);background:var(--panel2,rgba(125,125,125,.05));padding:6px 12px 10px}'+
+    '.au-item{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line)}'+
     '.au-item:first-child{border-top:0}'+
     '.au-item-info{flex:1;min-width:0}'+
-    '.au-item-info span{display:block;font-size:13px;font-weight:700;word-break:break-word}'+
-    '.au-item-info small{display:block;font-size:11.5px;color:var(--muted,#a8b3c9);margin-top:1px}'+
-    '.au-x{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:rgba(239,68,68,.2);color:#ef4444;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}'+
-    '.au-blk{opacity:.72}'+
-    '.au-rst{flex:none;width:auto;padding:5px 9px;border:0;border-radius:8px;background:rgba(34,197,94,.2);color:#22c55e;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}';
+    '.au-item-title{font-size:13.5px;font-weight:800;color:var(--txt);line-height:1.35;word-break:break-word}'+
+    '.au-item-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--muted)}'+
+    '.au-tag{padding:1px 7px;border-radius:6px;font-size:11px;font-weight:800;background:var(--acc-t,rgba(28,109,255,.15));color:var(--acc-ink,#3b82f6)}'+
+    '.au-tag.mod{background:var(--ok-t,rgba(34,197,94,.15));color:var(--ok-ink,#22c55e)}'+
+    '.au-tag.blk{background:var(--bad-t,rgba(239,68,68,.15));color:var(--bad-ink,#ef4444)}'+
+    '.au-x{flex:none;width:34px;height:34px;padding:0;border:1px solid var(--bad-line,rgba(239,68,68,.35));border-radius:9px;background:var(--bad-t,rgba(239,68,68,.16));color:var(--bad-ink,#ef4444);font-size:15px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}'+
+    '.au-blk{opacity:.85}'+
+    '.au-rst{flex:none;width:auto;padding:6px 11px;border:1px solid var(--ok-line,rgba(34,197,94,.35));border-radius:9px;background:var(--ok-t,rgba(34,197,94,.16));color:var(--ok-ink,#22c55e);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}';
    document.head.appendChild(st);
    var box=document.createElement('div');box.id='accessUsersBox';box.hidden=true;
    box.innerHTML='<details id="auDetails"><summary><span>👥 Manage Users &amp; Access</span><span id="auCountBadge">Open</span></summary>'+
-    '<div class="au-inner"><p style="font-size:12px;color:var(--muted,#a8b3c9);margin:0 0 8px">Kisi bhi user ki email open karke uske sabhi Batches, Test Series aur Short Notes dekh sakte hain aur ✕ daba kar koi bhi access hata sakte hain.</p>'+
+    '<div class="au-inner"><p class="au-desc">Kisi bhi user ki email par tap karke uske sabhi <b>Batches</b>, <b>Test Series</b> aur <b>Short Notes</b> dekhein aur <b>✕</b> daba kar koi bhi access hatayein.</p>'+
     '<div class="au-bar"><input id="auSearch" type="search" placeholder="Email ya batch se search karein…" autocomplete="off"><button id="auRefreshBtn" type="button">🔄 Refresh</button></div>'+
     '<div id="auAdminMsg" class="auth-msg" role="status"></div>'+
     '<div id="auList"></div></div></details>';
@@ -8694,7 +8727,7 @@ route();
       await auLoadUsers(true);
       auMsg('“'+em+'” ka poora access hata diya gaya.',true);
       if(user&&String(user.email||'').toLowerCase()===em)refreshAccess();
-     }catch(err){auMsg((err&&err.message?err.message:'Access nahi hat saka.')+' — admin_manage_access.sql check karein.',false)}
+     }catch(err){auMsg((err&&err.message?err.message:'Access nahi hat saka.')+' — admin_manage_access_v2.sql check karein.',false)}
      finally{allBtn.disabled=false}
      return;
     }
@@ -8712,7 +8745,7 @@ route();
       await auLoadUsers(true);
       auMsg('“'+em+'” se “'+nm+'” hata diya gaya.',true);
       if(user&&String(user.email||'').toLowerCase()===em)refreshAccess();
-     }catch(err){auMsg((err&&err.message?err.message:'Access nahi hat saka.')+' — admin_manage_access.sql check karein.',false)}
+     }catch(err){auMsg((err&&err.message?err.message:'Access nahi hat saka.')+' — admin_manage_access_v2.sql check karein.',false)}
      finally{rem.disabled=false}
      return;
     }
