@@ -8089,6 +8089,20 @@ function route(){
   if(_sscLastHash&&_sscLastHash!==_curNorm)_sscRecordOrigin(_sscLastHash,_curNorm);
   _sscLastHash=_curNorm;
   var h=location.hash.replace(/^#\/?/,'');var parts=h.split('/');var p=parts[0]||'home';var arg=decodeURIComponent(parts.slice(1).join('/')||'');
+  var _mkey=(window.SSC_ACCESS&&window.SSC_ACCESS.moduleKeyForHash)?window.SSC_ACCESS.moduleKeyForHash(location.hash):null;
+  if(_mkey){
+    if(!window.SSC_GATE||window.SSC_GATE.isChecking()){
+      setActive('home',_mkey==='m-short-notes'?'notes':'quiz');
+      view.innerHTML='<div class="sn-wrap"><div class="sn-hero"><h2>Checking Access…</h2><p>Access status check ho raha hai…</p></div></div>';
+      return;
+    }
+    if(!window.SSC_GATE.canOpen(_mkey)){
+      var _fb=_mkey==='m-test-series'?'#/tests':'#/notes';
+      if(location.hash!==_fb)location.replace(_fb);
+      window.SSC_GATE.openGate(_mkey);
+      return;
+    }
+  }
   var out,nav=p;
   /* Mark actual folder/detail routes so their duplicate hero block is hidden
      consistently, including folders that do not render #listHost. */
@@ -8350,7 +8364,9 @@ setTimeout(cfLoad,0);window.addEventListener('load',function(){if(window.SSC_DB&
 window.SSC_ACCESS={
   folders:function(){
     var out=[],seen={};
-    function add(key,name,v,p){if(seen[key])return;seen[key]=1;out.push({key:key,name:name,v:v,p:p})}
+    function add(key,name,v,p,note){if(seen[key])return;seen[key]=1;out.push({key:key,name:name,v:v,p:p,note:note||''})}
+    add('m-test-series','Shinchan Test Series',0,0,'Sirf Test Series unlock karne ke liye (koi bhi Batch hone par auto-unlock)');
+    add('m-short-notes','Short Notes',0,0,'Sirf Short Notes unlock karne ke liye (koi bhi Batch hone par auto-unlock)');
     add(accRootKey(AC),AC_NAME,AC_V,AC_P);
     add(accRootKey(NT),NT_NAME,NT_V,NT_P);
     add(accRootKey(AM),AM_NAME,AM_V,AM_P);
@@ -8379,8 +8395,18 @@ window.SSC_ACCESS={
     if(ds.pm!==undefined)return accRootKey(PMR);
     if(ds.f!==undefined&&T[+ds.f])return accTeacherKey(T[+ds.f]);
     return null;
+  },
+  moduleKeyForHash:function(h){
+    var clean=String(h||'').replace(/^#\/?/,'').replace(/\/+$/,'');
+    if(!clean)return null;
+    var parts=clean.split('/'), p=parts[0];
+    if(p==='fatman'||p==='practice'||p==='blackbook'||p==='test')return 'm-test-series';
+    if(p==='tests'&&parts.length>1&&parts[1])return 'm-test-series';
+    if((p==='notes'||p==='pdfs')&&parts.length>1&&parts[1])return 'm-short-notes';
+    return null;
   }
 };
+window._sscRoute=route;
 if($('#bellPdfCnt'))$('#bellPdfCnt').textContent=fmt(totalTeacherPdfs+NT_P+AC_P+AM_P+SP_P+SU_P+PM_P+GG_P);
 route();
 })();
@@ -8429,31 +8455,60 @@ route();
  'use strict';
  var URL='https://ownxtbavzwctjzyaydqe.supabase.co';
  var KEY='sb_publishable_lh74B7mz7ESg0I_pLzTmvw_XA2ETY97';
- if(!window.supabase||!window.supabase.createClient)return;
+ if(!window.supabase||!window.supabase.createClient){
+  var _offMk=function(h){return window.SSC_ACCESS&&window.SSC_ACCESS.moduleKeyForHash?window.SSC_ACCESS.moduleKeyForHash(h):null};
+  var _offGate=document.createElement('div');_offGate.id='accessGateBox';_offGate.style.cssText='position:fixed;inset:0;z-index:2000;background:rgba(2,8,23,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px';
+  _offGate.innerHTML='<section style="width:min(100%,390px);background:var(--card,#101b30);color:var(--text,#f5f7ff);border:1px solid var(--line,rgba(255,255,255,.15));border-radius:20px;padding:24px;box-shadow:0 20px 70px #0008;text-align:center"><div style="width:58px;height:58px;border-radius:18px;background:rgba(239,68,68,.13);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px">🔒</div><h2 style="margin:0 0 8px;font-size:24px">Restricted Access</h2><p style="margin:0 0 8px;font-weight:800;line-height:1.5">Contact Admin for Access</p><p style="line-height:1.6;color:var(--muted,#a8b3c9);margin:0 0 14px">Internet connection check karke page reload karein aur access ke liye Login karein.</p><button id="offGateClose" style="width:100%;padding:11px;border:0;border-radius:11px;background:var(--surface,rgba(255,255,255,.08));color:inherit;margin-top:8px">Close</button></section>';
+  document.body.appendChild(_offGate);
+  document.getElementById('offGateClose').addEventListener('click',function(){_offGate.style.display='none'});
+  window.SSC_GATE={isChecking:function(){return false},canOpen:function(){return false},openGate:function(){_offGate.style.display='flex'}};
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="#/"],button[data-href^="#/"]'):null;if(a&&_offMk(a.getAttribute('href')||a.getAttribute('data-href')||'')){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();_offGate.style.display='flex'}},true);
+  if(_offMk(location.hash)&&typeof window._sscRoute==='function')window._sscRoute();
+  return;
+ }
  var db=window.SSC_DB=window.supabase.createClient(URL,KEY), user=null, admin=false, legacy=false, grants={}, checking=true;
  var $=function(id){return document.getElementById(id)};
  var DUR=[[6,'6 months'],[12,'1 year'],[24,'2 years'],[60,'5 years']];
  function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function fmtDate(d){try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
  var gate=document.createElement('div');gate.id='accessGateBox';gate.style.cssText='position:fixed;inset:0;z-index:2000;background:rgba(2,8,23,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px';
- gate.innerHTML='<section style="width:min(100%,390px);background:var(--card,#101b30);color:var(--text,#f5f7ff);border:1px solid var(--line,rgba(255,255,255,.15));border-radius:20px;padding:24px;box-shadow:0 20px 70px #0008;text-align:center"><div style="width:58px;height:58px;border-radius:18px;background:rgba(239,68,68,.13);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px">🔒</div><h2 style="margin:0 0 8px;font-size:24px">Restricted Access</h2><p style="margin:0 0 8px;font-weight:800;line-height:1.5">Contact Admin for Batch Access</p><p id="accessGateText" style="line-height:1.6;color:var(--muted,#a8b3c9);margin:0 0 14px">Access status check ho raha hai…</p><a id="accessTelegramBtn" href="https://t.me/Shinchanhuu" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;padding:13px 12px;border-radius:11px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;margin-top:8px"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" style="fill:currentColor"><path d="M21.7 4.4 18.5 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.4 14.1l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.5 1.4Z"/></svg>Contact Admin on Telegram</a><button id="accessLoginBtn" style="width:100%;padding:12px;border:0;border-radius:11px;background:#22c55e;color:#052014;font-weight:800;margin-top:9px">Login / Sign Up</button><button id="accessGateClose" style="width:100%;padding:11px;border:0;border-radius:11px;background:var(--surface,rgba(255,255,255,.08));color:inherit;margin-top:8px">Close</button></section>';
+ gate.innerHTML='<section style="width:min(100%,390px);background:var(--card,#101b30);color:var(--text,#f5f7ff);border:1px solid var(--line,rgba(255,255,255,.15));border-radius:20px;padding:24px;box-shadow:0 20px 70px #0008;text-align:center"><div style="width:58px;height:58px;border-radius:18px;background:rgba(239,68,68,.13);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px">🔒</div><h2 style="margin:0 0 8px;font-size:24px">Restricted Access</h2><p id="accessGateSub" style="margin:0 0 8px;font-weight:800;line-height:1.5">Contact Admin for Batch Access</p><p id="accessGateText" style="line-height:1.6;color:var(--muted,#a8b3c9);margin:0 0 14px">Access status check ho raha hai…</p><a id="accessTelegramBtn" href="https://t.me/Shinchanhuu" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;padding:13px 12px;border-radius:11px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;margin-top:8px"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" style="fill:currentColor"><path d="M21.7 4.4 18.5 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.4 14.1l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.5 1.4Z"/></svg>Contact Admin on Telegram</a><button id="accessLoginBtn" style="width:100%;padding:12px;border:0;border-radius:11px;background:#22c55e;color:#052014;font-weight:800;margin-top:9px">Login / Sign Up</button><button id="accessGateClose" style="width:100%;padding:11px;border:0;border-radius:11px;background:var(--surface,rgba(255,255,255,.08));color:inherit;margin-top:8px">Close</button></section>';
  document.body.appendChild(gate);
  var style=document.createElement('style');style.textContent='#authModal .auth-card{max-height:calc(100dvh - 32px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#authModal.auth-modal{overflow-y:auto}#accessAdminBox{border-top:1px solid var(--line,rgba(255,255,255,.12));margin-top:14px;padding-top:14px}#accessAdminBox input,#accessAdminBox select{width:100%;box-sizing:border-box;margin:5px 0 9px;padding:11px;border:1px solid var(--line,rgba(255,255,255,.15));border-radius:10px;background:var(--surface,rgba(255,255,255,.06));color:inherit}#accessAdminBox button{width:100%;padding:11px;border:0;border-radius:10px;background:#22c55e;color:#052014;font-weight:800}#accessAdminBox input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;padding:0;flex:none;accent-color:#22c55e}#grantFolderBox{border:1px solid var(--line,rgba(255,255,255,.15));border-radius:10px;margin:5px 0 9px;overflow:hidden}#grantFolderList{max-height:230px;overflow-y:auto;-webkit-overflow-scrolling:touch}#grantFolderBox .gf-row{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;cursor:pointer;border-top:1px solid var(--line,rgba(255,255,255,.08));font-size:13.5px;line-height:1.35}#grantFolderBox .gf-row:first-child{border-top:0}#grantFolderBox .gf-row small{display:block;color:var(--muted,#a8b3c9);font-size:11.5px;margin-top:1px}#grantFolderBox .gf-all{background:rgba(34,197,94,.10);border-bottom:1px solid var(--line,rgba(255,255,255,.12))}#grantFolderList.off{opacity:.45;pointer-events:none}';document.head.appendChild(style);
 
  function allFolders(){return window.SSC_ACCESS?window.SSC_ACCESS.folders():[]}
  function folderName(key){var f=allFolders().filter(function(x){return x.key===key})[0];return f?f.name:((grants[key]&&grants[key].name)||key)}
  function active(g){return !!g&&g.exp>Date.now()}
- /* key = folder ka access key; null = koi bhi folder nahi pehchana (images etc.) -> kisi bhi active access par khulega */
+ var MOD_KEYS={'m-test-series':1,'m-short-notes':1};
+ function isBlockKey(k){return typeof k==='string'&&k.charAt(0)==='!'}
+ function hasAnyBatchAccess(){
+  return Object.keys(grants).some(function(k){return !MOD_KEYS[k]&&!isBlockKey(k)&&active(grants[k])});
+ }
+ /* key = folder/module ka access key; koi bhi Batch active hone par Test Series & Short Notes auto-unlock (jab tak admin ne unhe cross karke hataya na ho); ya sirf Test Series / Short Notes alag se grant kiye ja sakte hain */
  function canOpen(key){
-  if(admin||legacy||active(grants['*']))return true;
-  if(!key)return Object.keys(grants).some(function(k){return active(grants[k])});
+  if(admin)return true;
+  if(key&&MOD_KEYS[key]){
+   if(active(grants['!'+key]))return false;
+   return legacy||active(grants['*'])||active(grants[key])||hasAnyBatchAccess();
+  }
+  if(legacy||active(grants['*']))return true;
+  if(!key)return hasAnyBatchAccess();
   return active(grants[key]);
  }
  function openGate(key){
-  var t;
+  var sub='Contact Admin for Batch Access', t;
+  if(key==='m-test-series')sub='Contact Admin for Test Series Access';
+  else if(key==='m-short-notes')sub='Contact Admin for Short Notes Access';
+  if($('accessGateSub'))$('accessGateSub').textContent=sub;
   if(checking)t='Access status check ho raha hai…';
-  else if(!user)t='Aap login nahi hain. Video aur PDF dekhne ke liye Login karein aur batch access ke liye Admin se sampark karein.';
+  else if(!user){
+   if(key==='m-test-series')t='Aap login nahi hain. Test Series open karne ke liye Login karein aur access ke liye Admin se sampark karein.';
+   else if(key==='m-short-notes')t='Aap login nahi hain. Short Notes open karne ke liye Login karein aur access ke liye Admin se sampark karein.';
+   else t='Aap login nahi hain. Video aur PDF dekhne ke liye Login karein aur batch access ke liye Admin se sampark karein.';
+  }
   else if(admin)t='Admin access available hai. Page reload karke dobara try karein.';
+  else if(key==='m-test-series')t='Aapke account par “Shinchan Test Series” ka access nahi hai ya expire ho gaya hai. Koi bhi Batch ya Test Series access ke liye Telegram par Admin se sampark karein.';
+  else if(key==='m-short-notes')t='Aapke account par “Short Notes” ka access nahi hai ya expire ho gaya hai. Koi bhi Batch ya Short Notes access ke liye Telegram par Admin se sampark karein.';
   else t=(key?'Aapke account par “'+folderName(key)+'” folder ka access nahi hai ya expire ho gaya hai.':'Aapke account par active access nahi hai ya expire ho gaya hai.')+' Access ke liye Telegram par Admin se sampark karein.';
   $('accessGateText').textContent=t;gate.style.display='flex';
  }
@@ -8464,14 +8519,14 @@ route();
  function renderFolders(){
   var host=$('grantFolderList');if(!host)return;
   host.innerHTML=allFolders().map(function(f){
-   var sub=[];if(f.v)sub.push(f.v+' videos');if(f.p)sub.push(f.p+' PDFs');
+   var sub=[];if(f.v)sub.push(f.v+' videos');if(f.p)sub.push(f.p+' PDFs');if(f.note)sub.push(f.note);
    return '<label class="gf-row"><input type="checkbox" class="gf-cb" value="'+esc(f.key)+'" data-name="'+esc(f.name)+'"><span><b>'+esc(f.name)+'</b>'+(sub.length?'<small>'+sub.join(' · ')+'</small>':'')+'</span></label>';
   }).join('');
  }
  function installAdminPanel(){
   var card=document.querySelector('#authModal .auth-card');if(!card||$('accessAdminBox'))return;
   var box=document.createElement('div');box.id='accessAdminBox';box.hidden=true;
-  box.innerHTML='<b>Admin: Grant Folder Access</b><p style="font-size:12px;color:var(--muted,#a8b3c9);margin:5px 0 8px">User ka signup email, folder(s) aur duration select karein. Folder select karne par uske Videos + PDFs dono unlock honge.</p>'+
+  box.innerHTML='<b>Admin: Grant Folder Access</b><p style="font-size:12px;color:var(--muted,#a8b3c9);margin:5px 0 8px">User ka signup email, folder(s) aur duration select karein. Koi bhi Batch dene par Test Series aur Short Notes apne-aap unlock honge, ya aap sirf Test Series / Short Notes alag se bhi de sakte hain.</p>'+
    '<label class="auth-field" for="grantAccessEmail">User email</label><input id="grantAccessEmail" type="email" placeholder="student@example.com">'+
    '<label class="auth-field">Folders</label><div id="grantFolderBox"><label class="gf-row gf-all"><input type="checkbox" id="grantAllFolders"><span><b>All Folders (ek sath)</b><small>Sabhi folders — future me add hone wale naye folders bhi</small></span></label><div id="grantFolderList"></div></div>'+
    '<label class="auth-field" for="grantAccessMonths">Access duration</label><select id="grantAccessMonths">'+DUR.map(function(d){return '<option value="'+d[0]+'">'+d[1]+'</option>'}).join('')+'</select>'+
@@ -8488,12 +8543,196 @@ route();
    try{
     var r=await db.rpc('grant_folder_access_by_email',{target_email:email,folder_keys:keys,folder_names:names,duration_months:months});
     if(r.error)throw r.error;
+    try{await db.rpc('clear_access_blocks_by_email',{target_email:email,folder_keys:keys})}catch(_e){}
     var lbl=DUR.filter(function(d){return d[0]===months})[0],till=r.data&&r.data.expires_at?fmtDate(r.data.expires_at):'';
     m.textContent='Access grant ho gaya: '+email+' — '+(keys[0]==='*'?'All Folders':names.join(', '))+' · '+(lbl?lbl[1]:months+' months')+(till?' (till '+till+')':'')+'.';m.className='auth-msg ok';
+    if(typeof auLoadUsers==='function'&&auLoaded)auLoadUsers(true);
    }catch(e){m.textContent=(e&&e.message?e.message:'Grant nahi ho saka.')+' — agar function missing ho, folder_access.sql Supabase SQL Editor me run karein.';m.className='auth-msg error'}
    finally{b.disabled=false;b.textContent='Grant Access'}
   });
  }
+
+  /* ---------- ADMIN: Manage Users & Access (View by Email + Remove Specific / All Access) ---------- */
+  var auLoaded=false, auRows=[], auOpenEmails={};
+  function auMsg(t,ok){var m=$('auAdminMsg');if(!m)return;m.textContent=t||'';m.className='auth-msg'+(t?(ok?' ok':' error'):'')}
+  function auBuildUsers(rows){
+   var byEmail={};
+   (rows||[]).forEach(function(r){
+    var em=String(r.email||'').trim().toLowerCase();if(!em)return;
+    if(!byEmail[em])byEmail[em]={email:em,direct:{},blocks:{},hasBatch:false,batchMaxExp:0};
+    var u=byEmail[em], k=String(r.folder_key||''), exp=new Date(r.expires_at).getTime()||0;
+    if(exp<=Date.now())return;
+    if(isBlockKey(k)){u.blocks[k.slice(1)]=exp;return}
+    if(!u.direct[k]||exp>u.direct[k].exp)u.direct[k]={key:k,name:r.folder_name||folderName(k),exp:exp};
+    if(!MOD_KEYS[k]){u.hasBatch=true;if(exp>u.batchMaxExp)u.batchMaxExp=exp}
+   });
+   return Object.keys(byEmail).sort().map(function(em){
+    var u=byEmail[em], items=[], removedMods=[];
+    Object.keys(u.direct).forEach(function(k){
+     if(MOD_KEYS[k])return;
+     var it=u.direct[k];
+     var disp=k==='*'?'All Folders (Sabhi Batches)':(k==='__legacy__'?'All Batches (Legacy)':folderName(k));
+     if(disp===k&&it.name)disp=it.name;
+     items.push({key:k,name:disp,exp:it.exp,tag:k==='*'?'All Batches':(k==='__legacy__'?'Legacy':'Batch'),isMod:false});
+    });
+    [['m-test-series','Shinchan Test Series'],['m-short-notes','Short Notes']].forEach(function(pair){
+     var mk=pair[0], mn=pair[1], dir=u.direct[mk], blk=!!u.blocks[mk];
+     if(blk){
+      if(u.hasBatch)removedMods.push({key:mk,name:mn});
+      return;
+     }
+     if(dir||u.hasBatch){
+      var exp=Math.max(dir?dir.exp:0,u.hasBatch?u.batchMaxExp:0);
+      var tag=dir&&u.hasBatch?'Direct + With Batch':(dir?'Direct':'With Batch');
+      items.push({key:mk,name:mn,exp:exp,tag:tag,isMod:true});
+     }
+    });
+    return {email:em,items:items,removedMods:removedMods,hasBatch:u.hasBatch};
+   }).filter(function(u){return u.items.length>0});
+  }
+  function auRender(){
+   var list=$('auList'), cnt=$('auCountBadge'), q=($('auSearch')?$('auSearch').value:'').trim().toLowerCase();
+   if(!list)return;
+   var users=auBuildUsers(auRows);
+   if(cnt)cnt.textContent=users.length+' user'+(users.length===1?'':'s');
+   var filtered=q?users.filter(function(u){return u.email.indexOf(q)>=0||u.items.some(function(it){return it.name.toLowerCase().indexOf(q)>=0})}):users;
+   if(!auLoaded){list.innerHTML='<p class="au-empty">List open karte hi users load honge…</p>';return}
+   if(!filtered.length){list.innerHTML='<p class="au-empty">'+(q?'Is email se koi active user nahi mila.':'Abhi kisi bhi user ke paas active access nahi hai.')+'</p>';return}
+   list.innerHTML=filtered.map(function(u){
+    var isOpen=!!auOpenEmails[u.email];
+    var rowsHtml=u.items.map(function(it){
+     var ico=it.key==='m-test-series'?'📝':(it.key==='m-short-notes'?'📒':'📁');
+     return '<div class="au-item"><div class="au-item-info"><span>'+ico+' '+esc(it.name)+'</span><small>'+esc(it.tag)+(it.exp?' · till '+fmtDate(it.exp):'')+'</small></div>'+
+      '<button type="button" class="au-x" data-au-rem="1" data-email="'+esc(u.email)+'" data-key="'+esc(it.key)+'" data-name="'+esc(it.name)+'" data-mod="'+(it.isMod?'1':'0')+'" data-hasbatch="'+(u.hasBatch?'1':'0')+'" title="Access hatayein">✕</button></div>';
+    }).join('');
+    var blkHtml=u.removedMods.map(function(rm){
+     return '<div class="au-item au-blk"><div class="au-item-info"><span>🚫 '+esc(rm.name)+'</span><small>Hataya gaya (Locked)</small></div>'+
+      '<button type="button" class="au-rst" data-au-rst="1" data-email="'+esc(u.email)+'" data-key="'+esc(rm.key)+'" data-name="'+esc(rm.name)+'">+ Restore</button></div>';
+    }).join('');
+    return '<details class="au-user" data-au-email="'+esc(u.email)+'"'+(isOpen?' open':'')+'>'+
+     '<summary><span class="au-em">📧 '+esc(u.email)+'</span><span class="au-pill">'+u.items.length+' active</span>'+
+     '<button type="button" class="au-allx" data-au-all="1" data-email="'+esc(u.email)+'" title="Sabhi access hatayein">Remove All</button></summary>'+
+     '<div class="au-body">'+rowsHtml+blkHtml+'</div></details>';
+   }).join('');
+  }
+  async function auLoadUsers(silent){
+   var btn=$('auRefreshBtn');
+   if(btn){btn.disabled=true;btn.textContent='Loading…'}
+   if(!silent)auMsg('Users list load ho rahi hai…',true);
+   try{
+    var r=await db.rpc('admin_list_user_access');
+    if(r.error)throw r.error;
+    auRows=Array.isArray(r.data)?r.data:[];
+    auLoaded=true;
+    auRender();
+    if(!silent)auMsg('');
+   }catch(e){
+    auMsg((e&&e.message?e.message:'Users list load nahi ho saki.')+' — Supabase SQL Editor me admin_manage_access.sql run karein.',false);
+   }finally{
+    if(btn){btn.disabled=false;btn.textContent='🔄 Refresh'}
+   }
+  }
+  function installUsersAdmin(){
+   var card=document.querySelector('#authModal .auth-card');if(!card||$('accessUsersBox'))return;
+   var st=document.createElement('style');
+   st.textContent='#accessUsersBox{border-top:1px solid var(--line,rgba(255,255,255,.12));margin-top:14px;padding-top:14px}'+
+    '#auDetails{border:1px solid var(--line,rgba(255,255,255,.15));border-radius:12px;overflow:hidden;background:var(--surface,rgba(255,255,255,.03))}'+
+    '#auDetails>summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 13px;font-weight:800;font-size:14px;list-style:none;user-select:none}'+
+    '#auDetails>summary::-webkit-details-marker{display:none}'+
+    '#auDetails>summary::after{content:"▸";margin-left:auto;font-size:14px;opacity:.7;transition:transform .18s}'+
+    '#auDetails[open]>summary::after{transform:rotate(90deg)}'+
+    '#auDetails[open]>summary{border-bottom:1px solid var(--line,rgba(255,255,255,.12))}'+
+    '#auCountBadge{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(34,197,94,.16);color:#22c55e}'+
+    '.au-inner{padding:11px}'+
+    '.au-bar{display:flex;gap:8px;align-items:center;margin-bottom:9px}'+
+    '.au-bar input{flex:1;min-width:0;box-sizing:border-box;padding:10px 11px;border:1px solid var(--line,rgba(255,255,255,.15));border-radius:10px;background:var(--surface,rgba(255,255,255,.06));color:inherit;font-size:14px}'+
+    '#auRefreshBtn{flex:none;width:auto;padding:10px 12px;border:1px solid var(--line,rgba(255,255,255,.15));border-radius:10px;background:var(--surface,rgba(255,255,255,.08));color:inherit;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}'+
+    '#auList{max-height:360px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px}'+
+    '.au-empty{font-size:12.5px;color:var(--muted,#a8b3c9);margin:6px 2px;text-align:center}'+
+    '.au-user{border:1px solid var(--line,rgba(255,255,255,.13));border-radius:11px;overflow:hidden;background:var(--card,rgba(255,255,255,.02))}'+
+    '.au-user>summary{display:flex;align-items:center;gap:7px;padding:10px 11px;cursor:pointer;font-size:13px;list-style:none}'+
+    '.au-user>summary::-webkit-details-marker{display:none}'+
+    '.au-em{flex:1;min-width:0;font-weight:700;word-break:break-all}'+
+    '.au-pill{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(28,109,255,.16);color:#60a5fa;white-space:nowrap}'+
+    '.au-allx{flex:none;width:auto;padding:4px 8px;border:0;border-radius:8px;background:rgba(239,68,68,.18);color:#ef4444;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}'+
+    '.au-body{border-top:1px solid var(--line,rgba(255,255,255,.09));padding:4px 10px 8px}'+
+    '.au-item{display:flex;align-items:center;gap:8px;padding:7px 2px;border-top:1px solid var(--line,rgba(255,255,255,.07))}'+
+    '.au-item:first-child{border-top:0}'+
+    '.au-item-info{flex:1;min-width:0}'+
+    '.au-item-info span{display:block;font-size:13px;font-weight:700;word-break:break-word}'+
+    '.au-item-info small{display:block;font-size:11.5px;color:var(--muted,#a8b3c9);margin-top:1px}'+
+    '.au-x{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:rgba(239,68,68,.2);color:#ef4444;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}'+
+    '.au-blk{opacity:.72}'+
+    '.au-rst{flex:none;width:auto;padding:5px 9px;border:0;border-radius:8px;background:rgba(34,197,94,.2);color:#22c55e;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}';
+   document.head.appendChild(st);
+   var box=document.createElement('div');box.id='accessUsersBox';box.hidden=true;
+   box.innerHTML='<details id="auDetails"><summary><span>👥 Manage Users &amp; Access</span><span id="auCountBadge">Open</span></summary>'+
+    '<div class="au-inner"><p style="font-size:12px;color:var(--muted,#a8b3c9);margin:0 0 8px">Kisi bhi user ki email open karke uske sabhi Batches, Test Series aur Short Notes dekh sakte hain aur ✕ daba kar koi bhi access hata sakte hain.</p>'+
+    '<div class="au-bar"><input id="auSearch" type="search" placeholder="Email ya batch se search karein…" autocomplete="off"><button id="auRefreshBtn" type="button">🔄 Refresh</button></div>'+
+    '<div id="auAdminMsg" class="auth-msg" role="status"></div>'+
+    '<div id="auList"></div></div></details>';
+   card.appendChild(box);
+   $('auDetails').addEventListener('toggle',function(){if(this.open&&!auLoaded)auLoadUsers(false)});
+   $('auRefreshBtn').addEventListener('click',function(){auLoadUsers(false)});
+   $('auSearch').addEventListener('input',function(){auRender()});
+   $('auList').addEventListener('toggle',function(e){
+    var dt=e.target;if(dt&&dt.classList&&dt.classList.contains('au-user')){
+     var em=dt.getAttribute('data-au-email');if(em){if(dt.open)auOpenEmails[em]=1;else delete auOpenEmails[em]}
+    }
+   },true);
+   $('auList').addEventListener('click',async function(e){
+    var rem=e.target.closest('[data-au-rem]'), allBtn=e.target.closest('[data-au-all]'), rst=e.target.closest('[data-au-rst]');
+    if(allBtn){
+     e.preventDefault();e.stopPropagation();
+     var em=allBtn.getAttribute('data-email');
+     if(!confirm('“'+em+'” ka poora access (sabhi batches, Test Series aur Short Notes) hatana hai?'))return;
+     allBtn.disabled=true;auMsg('Access hataya ja raha hai…',true);
+     try{
+      var r=await db.rpc('revoke_folder_access_by_email',{target_email:em,target_folder_key:'__ALL__'});
+      if(r.error)throw r.error;
+      delete auOpenEmails[em];
+      await auLoadUsers(true);
+      auMsg('“'+em+'” ka poora access hata diya gaya.',true);
+      if(user&&String(user.email||'').toLowerCase()===em)refreshAccess();
+     }catch(err){auMsg((err&&err.message?err.message:'Access nahi hat saka.')+' — admin_manage_access.sql check karein.',false)}
+     finally{allBtn.disabled=false}
+     return;
+    }
+    if(rem){
+     e.preventDefault();e.stopPropagation();
+     var em=rem.getAttribute('data-email'), key=rem.getAttribute('data-key'), nm=rem.getAttribute('data-name'), isMod=rem.getAttribute('data-mod')==='1', hasB=rem.getAttribute('data-hasbatch')==='1';
+     if(!confirm('“'+em+'” se “'+nm+'” ka access hatana hai?'))return;
+     rem.disabled=true;auMsg('Access hataya ja raha hai…',true);
+     try{
+      var args={target_email:em,target_folder_key:key};
+      if(isMod&&hasB){args.add_block_key='!'+key;args.block_name='Blocked: '+nm}
+      var r=await db.rpc('revoke_folder_access_by_email',args);
+      if(r.error)throw r.error;
+      auOpenEmails[em]=1;
+      await auLoadUsers(true);
+      auMsg('“'+em+'” se “'+nm+'” hata diya gaya.',true);
+      if(user&&String(user.email||'').toLowerCase()===em)refreshAccess();
+     }catch(err){auMsg((err&&err.message?err.message:'Access nahi hat saka.')+' — admin_manage_access.sql check karein.',false)}
+     finally{rem.disabled=false}
+     return;
+    }
+    if(rst){
+     e.preventDefault();e.stopPropagation();
+     var em=rst.getAttribute('data-email'), key=rst.getAttribute('data-key'), nm=rst.getAttribute('data-name');
+     rst.disabled=true;auMsg('Restore ho raha hai…',true);
+     try{
+      var r=await db.rpc('revoke_folder_access_by_email',{target_email:em,target_folder_key:'!'+key});
+      if(r.error)throw r.error;
+      auOpenEmails[em]=1;
+      await auLoadUsers(true);
+      auMsg('“'+em+'” ke liye “'+nm+'” wapas active ho gaya.',true);
+      if(user&&String(user.email||'').toLowerCase()===em)refreshAccess();
+     }catch(err){auMsg((err&&err.message?err.message:'Restore nahi ho saka.'),false)}
+     finally{rst.disabled=false}
+    }
+   });
+  }
+
   /* ---------- ADMIN: Custom Folders (Main folder > Sub folder > Video + PDF 1 + PDF 2) ---------- */
   var cfEdit=null;
   function cfData(){return (window.SSC_CF&&window.SSC_CF.data().mains)||[]}
@@ -8643,15 +8882,15 @@ route();
     if(!g.error&&Array.isArray(g.data))g.data.forEach(function(x){grants[x.folder_key]={exp:new Date(x.expires_at).getTime(),name:x.folder_name}});
    }
   }catch(e){console.warn('Access check failed',e)}
-  checking=false;installAdminPanel();installCfAdmin();
-  var box=$('accessAdminBox');if(box)box.hidden=!admin;var cfb=$('cfAdminBox');if(cfb)cfb.hidden=!admin;
+  checking=false;installAdminPanel();installUsersAdmin();installCfAdmin();
+  var box=$('accessAdminBox');if(box)box.hidden=!admin;var aub=$('accessUsersBox');if(aub)aub.hidden=!admin;var cfb=$('cfAdminBox');if(cfb)cfb.hidden=!admin;
   var st=$('myAccessStatus');
   if(st){
    var txt,ok=true;
    if(admin)txt='Admin account: access controls enabled.';
    else if(legacy)txt='Batch access: ACTIVE (all folders)';
    else{
-    var act=Object.keys(grants).filter(function(k){return active(grants[k])});
+    var act=Object.keys(grants).filter(function(k){return !isBlockKey(k)&&active(grants[k])});
     if(!act.length){txt='Batch access: NOT ACTIVE';ok=false}
     else if(active(grants['*']))txt='Batch access: ACTIVE — All Folders (till '+fmtDate(grants['*'].exp)+')';
     else txt='Batch access: ACTIVE — '+act.map(function(k){return folderName(k)+' (till '+fmtDate(grants[k].exp)+')'}).join('; ');
@@ -8666,7 +8905,22 @@ route();
   var h=a.getAttribute('href')||'';
   return (h.indexOf('cwmediabkt99.crwilladmin.com')>=0||/\.pdf(?:$|[?#])/i.test(h))?a:null;
  }
+ function moduleKeyForHash(h){return window.SSC_ACCESS&&window.SSC_ACCESS.moduleKeyForHash?window.SSC_ACCESS.moduleKeyForHash(h):null}
+ window.SSC_GATE={
+  isChecking:function(){return checking},
+  canOpen:canOpen,
+  openGate:openGate
+ };
  document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href^="#/"],button[data-href^="#/"]'):null;
+  if(a){
+   var href=a.getAttribute('href')||a.getAttribute('data-href')||'';
+   var mkey=moduleKeyForHash(href);
+   if(mkey&&(checking||!canOpen(mkey))){
+    e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    openGate(mkey);return;
+   }
+  }
   var t=resourceEl(e.target);if(!t)return;
   var key=window.SSC_ACCESS?window.SSC_ACCESS.keyForRow(t.closest('.row')):null;
   if(checking||!canOpen(key)){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();openGate(key)}
@@ -8678,7 +8932,7 @@ route();
   else if(admin){txt='Admin account: All folders unlocked + Admin controls active.';ok=true;}
   else if(legacy){txt='Batch access: ACTIVE (All Folders)';ok=true;}
   else{
-   var act=Object.keys(grants).filter(function(k){return active(grants[k])});
+   var act=Object.keys(grants).filter(function(k){return !isBlockKey(k)&&active(grants[k])});
    if(!act.length){txt='Batch access: NOT ACTIVE — access ke liye Admin se Telegram par sampark karein.';ok=false}
    else if(active(grants['*']))txt='Batch access: ACTIVE — All Folders (till '+fmtDate(grants['*'].exp)+')';
    else txt='Batch access: ACTIVE — '+act.map(function(k){return folderName(k)+' (till '+fmtDate(grants[k].exp)+')'}).join(', ');
@@ -8689,15 +8943,17 @@ route();
   state:getAccessSummary,
   mountTo:function(target){
    if(!target)return;
-   installAdminPanel();installCfAdmin();
-   var box=$('accessAdminBox'), cfb=$('cfAdminBox');
+   installAdminPanel();installUsersAdmin();installCfAdmin();
+   var box=$('accessAdminBox'), aub=$('accessUsersBox'), cfb=$('cfAdminBox');
    if(box){box.hidden=!admin;target.appendChild(box)}
+   if(aub){aub.hidden=!admin;target.appendChild(aub)}
    if(cfb){cfb.hidden=!admin;target.appendChild(cfb)}
   },
   restoreToModal:function(){
    var card=document.querySelector('#authModal .auth-card');if(!card)return;
-   var box=$('accessAdminBox'), cfb=$('cfAdminBox');
+   var box=$('accessAdminBox'), aub=$('accessUsersBox'), cfb=$('cfAdminBox');
    if(box&&box.parentNode!==card)card.appendChild(box);
+   if(aub&&aub.parentNode!==card)card.appendChild(aub);
    if(cfb&&cfb.parentNode!==card)card.appendChild(cfb);
   }
  };
@@ -8705,6 +8961,7 @@ route();
  refreshAccess=async function(){
   await _origRefreshAccess();
   if(typeof window._syncProfileUI==='function')window._syncProfileUI();
+  if(moduleKeyForHash(location.hash)&&typeof window._sscRoute==='function')window._sscRoute();
  };
  db.auth.onAuthStateChange(function(){setTimeout(refreshAccess,0)});
  refreshAccess();
