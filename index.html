@@ -5718,7 +5718,7 @@ function ggBuildQuals(it){
 function ggPlay(s,c,it){
  var u=it.lTok;if(!u){toast('Video link unavailable');return}
  if(!/^https?:\/\//i.test(u)){toast('Invalid stream URL');return}
- $('#vpTitle').textContent=it.t;vf.removeAttribute('srcdoc');vf.setAttribute('allow','autoplay; fullscreen; picture-in-picture');vf.setAttribute('allowfullscreen','');vf.src=u;vp.classList.add('open');document.body.style.overflow='hidden';if(typeof sscOverlayPush==='function')sscOverlayPush('vp');
+ window.open(u,'_blank','noopener');
 }
 /* ---------- INSIDE WEBSITE PDF VIEWER (PDF.js + Auto Failover + Bottom Download) ---------- */
 var PDFJS_VER='3.11.174';
